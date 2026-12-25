@@ -8,8 +8,8 @@
 **Fast News** is a lightweight, standalone, **SEO (Search Engine Optimization) friendly**, WordPress.org-compliant classic editorial and news WordPress theme by **Komara**. Built with clean semantic HTML5 markup, strict heading hierarchy, and a warm newsprint default aesthetic (`#F9F8F5` paper canvas, hairline rules, `Newsreader` serif headlines, `IBM Plex Sans` body copy, and `IBM Plex Mono` section kickers), it delivers crisp newsroom readability with zero external font requests and native WordPress Customizer controls.
 
 - **Theme Homepage:** [https://www.digitaluna.co.id/fast-news/](https://www.digitaluna.co.id/fast-news/)
-- **Interactive Live Preview:** [https://arramuse-lab.github.io/Ultra-Fast/](https://arramuse-lab.github.io/Ultra-Fast/)
-- **Download Clean ZIP (`fast-news.zip`):** [Latest Release (`v1.0.0`)](https://github.com/arramuse-lab/Ultra-Fast/releases/latest) · [Direct Download](https://github.com/arramuse-lab/Ultra-Fast/raw/downloads/fast-news.zip)
+- **Interactive Live Preview:** [https://arramuse-lab.github.io/Fast-News/](https://arramuse-lab.github.io/Fast-News/)
+- **Download Clean ZIP (`fast-news.zip`):** [Latest Release (`v1.0.0`)](https://github.com/arramuse-lab/Fast-News/releases/latest) · [Direct Download](https://github.com/arramuse-lab/Fast-News/raw/downloads/fast-news.zip)
 - **Author:** [Komara](https://www.digitaluna.co.id/)
 
 ![Fast News Editorial Newsprint Preview](screenshot.png)
@@ -50,7 +50,7 @@
 
 ## Installation
 
-1. Download [`fast-news.zip`](https://github.com/arramuse-lab/Ultra-Fast/raw/downloads/fast-news.zip) (or from the [latest GitHub Release](https://github.com/arramuse-lab/Ultra-Fast/releases/latest)).
+1. Download [`fast-news.zip`](https://github.com/arramuse-lab/Fast-News/raw/downloads/fast-news.zip) (or from the [latest GitHub Release](https://github.com/arramuse-lab/Fast-News/releases/latest)).
 2. In WordPress Admin, go to **Appearance → Themes → Add New → Upload Theme**.
 3. Upload `fast-news.zip`, click **Install Now**, and **Activate**.
 4. Open **Appearance → Customize → Fast News Options** to select a preset, adjust sidebar layout, or configure colors, editorial elements, and contact/social channels.
