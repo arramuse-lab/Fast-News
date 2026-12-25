@@ -1,2 +1,1 @@
-f6e2a36c25e8acc0ff1670eceafc77ba4ecfc787fdfc53619f9e0af4febde917  ultra-fast.zip
-c47cac169d2365c878f2c3970059fcc5d7e232057c29acdeeed49fb2ce9d429c  ultra-fast-companion.zip
+34896cbe55863dae2db2350f932bb90a6a98dddd5b1db87e81497f60e56f78b2  fast-news.zip
