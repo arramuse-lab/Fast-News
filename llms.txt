@@ -4,26 +4,26 @@
 
 ## Core Pages
 
-- [Home](https://arramuse-lab.github.io/Ultra-Fast/): Front page with featured slideshow, post stream and live preset/layout controls.
-- [Repository](https://github.com/arramuse-lab/Ultra-Fast): Theme source code and release downloads.
+- [Home](https://arramuse-lab.github.io/Fast-News/): Front page with featured slideshow, post stream and live preset/layout controls.
+- [Repository](https://github.com/arramuse-lab/Fast-News): Theme source code and release downloads.
 
 ## Sections
 
-- [N.Y. Region](https://arramuse-lab.github.io/Ultra-Fast/#section/ny)
-- [Politics](https://arramuse-lab.github.io/Ultra-Fast/#section/politics)
-- [Business](https://arramuse-lab.github.io/Ultra-Fast/#section/business)
-- [Arts & Theater](https://arramuse-lab.github.io/Ultra-Fast/#section/arts)
-- [Sports](https://arramuse-lab.github.io/Ultra-Fast/#section/sports)
-- [Food](https://arramuse-lab.github.io/Ultra-Fast/#section/food)
+- [N.Y. Region](https://arramuse-lab.github.io/Fast-News/#section/ny)
+- [Politics](https://arramuse-lab.github.io/Fast-News/#section/politics)
+- [Business](https://arramuse-lab.github.io/Fast-News/#section/business)
+- [Arts & Theater](https://arramuse-lab.github.io/Fast-News/#section/arts)
+- [Sports](https://arramuse-lab.github.io/Fast-News/#section/sports)
+- [Food](https://arramuse-lab.github.io/Fast-News/#section/food)
 
 ## Sample Articles (fictional)
 
-- [Rockefeller Center Tree Lighting Draws Record Crowds Despite a Bitter Cold Snap](https://arramuse-lab.github.io/Ultra-Fast/#story/rockefeller-tree-lighting-record-crowds): More than 125,000 people packed Midtown on Wednesday night as the 80-foot Norway spruce lit up, kicking off a holiday season that city officials expect to be the busiest since 2019.
-- [MTA Adds Overnight Express Service on the 7 Line as Holiday Ridership Surges](https://arramuse-lab.github.io/Ultra-Fast/#story/mta-overnight-express-7-line): Starting Monday, express trains will run until 2 a.m. between Flushing and Hudson Yards, cutting late-night commutes for tens of thousands of Queens riders by up to 12 minutes.
-- [City Council Approves $2.4 Billion Plan to Build 12,000 Affordable Homes in the Bronx](https://arramuse-lab.github.io/Ultra-Fast/#story/council-approves-bronx-affordable-housing-plan): The 44-to-6 vote clears the way for the largest rezoning in the borough in a generation, with new apartments, a public school and a waterfront park along the Harlem River.
-- [Wall Street Closes Out a Record Week as a Late Tech Rally Lifts the Nasdaq](https://arramuse-lab.github.io/Ultra-Fast/#story/wall-street-record-week-tech-rally): All three major indexes finished at all-time highs on Friday, as cooling inflation data and strong holiday retail forecasts pushed investors back into chipmakers and cloud stocks.
-- [First Snow of the Season Could Blanket the Five Boroughs This Weekend](https://arramuse-lab.github.io/Ultra-Fast/#story/first-snow-five-boroughs-weekend): Forecasters expect two to four inches in the city by Sunday morning, with higher totals in the northern suburbs. The Sanitation Department says 700 salt spreaders are ready to roll.
-- [Broadway Posts Its Best Thanksgiving Week at the Box Office Since 2019](https://arramuse-lab.github.io/Ultra-Fast/#story/broadway-best-thanksgiving-box-office): Thirty-four shows grossed a combined $58 million over the holiday week, as tourists returned to Times Square and two new musicals sold out every performance.
-- [Knicks Rally Late at the Garden to Extend Their Home Winning Streak to Nine](https://arramuse-lab.github.io/Ultra-Fast/#story/knicks-rally-garden-nine-straight): Down 14 in the third quarter, New York closed on a 22-6 run powered by its bench and suffocating defense, sending a sellout crowd home happy on a cold Tuesday night.
-- [Hand-Rolled and Kettle-Boiled: The Bagel Shops Keeping Brooklyn’s Morning Ritual Alive](https://arramuse-lab.github.io/Ultra-Fast/#story/brooklyn-bagel-shops-morning-ritual): As rents climb and chains expand, a handful of family-run bakeries from Bensonhurst to Greenpoint are still boiling bagels the old way — and lines are out the door by 7 a.m.
-- [Queens Waterfront Park Reopens After a Two-Year, $180 Million Flood-Resiliency Overhaul](https://arramuse-lab.github.io/Ultra-Fast/#story/queens-waterfront-park-reopens): A raised promenade, a new seawall and 3 acres of salt-tolerant native plantings are designed to protect Long Island City from the kind of storm surge that flooded it during Hurricane Sandy.
+- [Rockefeller Center Tree Lighting Draws Record Crowds Despite a Bitter Cold Snap](https://arramuse-lab.github.io/Fast-News/#story/rockefeller-tree-lighting-record-crowds): More than 125,000 people packed Midtown on Wednesday night as the 80-foot Norway spruce lit up, kicking off a holiday season that city officials expect to be the busiest since 2019.
+- [MTA Adds Overnight Express Service on the 7 Line as Holiday Ridership Surges](https://arramuse-lab.github.io/Fast-News/#story/mta-overnight-express-7-line): Starting Monday, express trains will run until 2 a.m. between Flushing and Hudson Yards, cutting late-night commutes for tens of thousands of Queens riders by up to 12 minutes.
+- [City Council Approves $2.4 Billion Plan to Build 12,000 Affordable Homes in the Bronx](https://arramuse-lab.github.io/Fast-News/#story/council-approves-bronx-affordable-housing-plan): The 44-to-6 vote clears the way for the largest rezoning in the borough in a generation, with new apartments, a public school and a waterfront park along the Harlem River.
+- [Wall Street Closes Out a Record Week as a Late Tech Rally Lifts the Nasdaq](https://arramuse-lab.github.io/Fast-News/#story/wall-street-record-week-tech-rally): All three major indexes finished at all-time highs on Friday, as cooling inflation data and strong holiday retail forecasts pushed investors back into chipmakers and cloud stocks.
+- [First Snow of the Season Could Blanket the Five Boroughs This Weekend](https://arramuse-lab.github.io/Fast-News/#story/first-snow-five-boroughs-weekend): Forecasters expect two to four inches in the city by Sunday morning, with higher totals in the northern suburbs. The Sanitation Department says 700 salt spreaders are ready to roll.
+- [Broadway Posts Its Best Thanksgiving Week at the Box Office Since 2019](https://arramuse-lab.github.io/Fast-News/#story/broadway-best-thanksgiving-box-office): Thirty-four shows grossed a combined $58 million over the holiday week, as tourists returned to Times Square and two new musicals sold out every performance.
+- [Knicks Rally Late at the Garden to Extend Their Home Winning Streak to Nine](https://arramuse-lab.github.io/Fast-News/#story/knicks-rally-garden-nine-straight): Down 14 in the third quarter, New York closed on a 22-6 run powered by its bench and suffocating defense, sending a sellout crowd home happy on a cold Tuesday night.
+- [Hand-Rolled and Kettle-Boiled: The Bagel Shops Keeping Brooklyn’s Morning Ritual Alive](https://arramuse-lab.github.io/Fast-News/#story/brooklyn-bagel-shops-morning-ritual): As rents climb and chains expand, a handful of family-run bakeries from Bensonhurst to Greenpoint are still boiling bagels the old way — and lines are out the door by 7 a.m.
+- [Queens Waterfront Park Reopens After a Two-Year, $180 Million Flood-Resiliency Overhaul](https://arramuse-lab.github.io/Fast-News/#story/queens-waterfront-park-reopens): A raised promenade, a new seawall and 3 acres of salt-tolerant native plantings are designed to protect Long Island City from the kind of storm surge that flooded it during Hurricane Sandy.
