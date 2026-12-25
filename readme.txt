@@ -8,11 +8,11 @@ License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, news, one-column, two-columns, left-sidebar, right-sidebar, block-patterns, block-styles, custom-background, custom-colors, custom-header, custom-logo, custom-menu, editor-style, featured-images, sticky-post, theme-options, threaded-comments, translation-ready
 
-Fast News is a lightweight classic news WordPress theme with warm newsprint typography, four Customizer presets, and keyboard accessibility.
+Fast News is a lightweight, SEO-friendly classic news WordPress theme with warm newsprint typography, four Customizer presets, and accessibility.
 
 == Description ==
 
-Fast News is a lightweight, classic editorial and news WordPress theme designed for publications, newsrooms, and content-first websites. Built around a warm newsprint default aesthetic (`#f9f8f5` canvas, hairline rules, `Newsreader` serif headlines, `IBM Plex Sans` body copy, and `IBM Plex Mono` section kickers), it keeps templates fast and readable without third-party font requests or unnecessary bloat.
+Fast News is a lightweight, SEO (Search Engine Optimization) friendly classic editorial and news WordPress theme designed for publications, newsrooms, and content-first websites. Built around semantic HTML5 landmarks, clean heading hierarchy, and a warm newsprint default aesthetic (`#f9f8f5` canvas, hairline rules, `Newsreader` serif headlines, `IBM Plex Sans` body copy, and `IBM Plex Mono` section kickers), it keeps templates fast and readable without third-party font requests or unnecessary bloat.
 
 Key features:
 

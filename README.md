@@ -5,7 +5,7 @@
 [![WCAG AA](https://img.shields.io/badge/WCAG%20AA-%E2%89%A5%205.2%3A1-15803d?style=flat-square)](#accessibility--core-web-vitals)
 [![License](https://img.shields.io/badge/License-GPLv2%2B-161615?style=flat-square)](LICENSE)
 
-**Fast News** is a lightweight, standalone, WordPress.org-compliant classic editorial and news WordPress theme by **Komara**. Built around a warm newsprint default aesthetic (`#F9F8F5` paper canvas, hairline rules, `Newsreader` serif headlines, `IBM Plex Sans` body copy, and `IBM Plex Mono` section kickers), it delivers crisp newsroom readability with zero external font requests and native WordPress Customizer controls.
+**Fast News** is a lightweight, standalone, **SEO (Search Engine Optimization) friendly**, WordPress.org-compliant classic editorial and news WordPress theme by **Komara**. Built with clean semantic HTML5 markup, strict heading hierarchy, and a warm newsprint default aesthetic (`#F9F8F5` paper canvas, hairline rules, `Newsreader` serif headlines, `IBM Plex Sans` body copy, and `IBM Plex Mono` section kickers), it delivers crisp newsroom readability with zero external font requests and native WordPress Customizer controls.
 
 - **Theme Homepage:** [https://www.digitaluna.co.id/fast-news/](https://www.digitaluna.co.id/fast-news/)
 - **Interactive Live Preview:** [https://arramuse-lab.github.io/Ultra-Fast/](https://arramuse-lab.github.io/Ultra-Fast/)
