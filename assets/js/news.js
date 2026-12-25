@@ -1,5 +1,5 @@
 /**
- * Fast News Live Preview — newsroom renderer.
+ * Fast News Live Preview - newsroom renderer.
  *
  * Renders the sample NY-style articles from news-data.js into the Fast News
  * theme markup and provides hash routing (#story/, #section/, #search/, #home).
@@ -277,7 +277,7 @@
 			if (archive) archive.hidden = true;
 			if (stream) stream.innerHTML = regular.map(cardHtml).join('');
 			markNav('home');
-			document.title = DATA.site.name + ' \u2014 ' + DATA.site.tagline + ' | WordPress Theme Preview';
+			document.title = DATA.site.name + ' - ' + DATA.site.tagline + ' | WordPress Theme Preview';
 			setView('home');
 			return;
 		}

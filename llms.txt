@@ -1,4 +1,4 @@
-# Fast News — Fast News Theme Preview
+# Fast News - WordPress Theme Preview
 
 > Interactive live preview of Fast News, an ultra-fast, WordPress.org-compliant classic editorial WordPress theme, shown with sample New York City local news. All sample articles are fictional.
 
@@ -25,5 +25,5 @@
 - [First Snow of the Season Could Blanket the Five Boroughs This Weekend](https://arramuse-lab.github.io/Fast-News/#story/first-snow-five-boroughs-weekend): Forecasters expect two to four inches in the city by Sunday morning, with higher totals in the northern suburbs. The Sanitation Department says 700 salt spreaders are ready to roll.
 - [Broadway Posts Its Best Thanksgiving Week at the Box Office Since 2019](https://arramuse-lab.github.io/Fast-News/#story/broadway-best-thanksgiving-box-office): Thirty-four shows grossed a combined $58 million over the holiday week, as tourists returned to Times Square and two new musicals sold out every performance.
 - [Knicks Rally Late at the Garden to Extend Their Home Winning Streak to Nine](https://arramuse-lab.github.io/Fast-News/#story/knicks-rally-garden-nine-straight): Down 14 in the third quarter, New York closed on a 22-6 run powered by its bench and suffocating defense, sending a sellout crowd home happy on a cold Tuesday night.
-- [Hand-Rolled and Kettle-Boiled: The Bagel Shops Keeping Brooklyn’s Morning Ritual Alive](https://arramuse-lab.github.io/Fast-News/#story/brooklyn-bagel-shops-morning-ritual): As rents climb and chains expand, a handful of family-run bakeries from Bensonhurst to Greenpoint are still boiling bagels the old way — and lines are out the door by 7 a.m.
+- [Hand-Rolled and Kettle-Boiled: The Bagel Shops Keeping Brooklyn’s Morning Ritual Alive](https://arramuse-lab.github.io/Fast-News/#story/brooklyn-bagel-shops-morning-ritual): As rents climb and chains expand, a handful of family-run bakeries from Bensonhurst to Greenpoint are still boiling bagels the old way - and lines are out the door by 7 a.m.
 - [Queens Waterfront Park Reopens After a Two-Year, $180 Million Flood-Resiliency Overhaul](https://arramuse-lab.github.io/Fast-News/#story/queens-waterfront-park-reopens): A raised promenade, a new seawall and 3 acres of salt-tolerant native plantings are designed to protect Long Island City from the kind of storm surge that flooded it during Hurricane Sandy.

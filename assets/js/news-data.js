@@ -1,5 +1,5 @@
 /**
- * Fast News Live Preview — sample newsroom content.
+ * Fast News Live Preview - sample newsroom content.
  *
  * All articles, people, quotes and figures below are FICTIONAL and exist only
  * to demonstrate the Fast News WordPress theme layout with New York–style
@@ -71,7 +71,7 @@ window.FN_NEWS = {
 			tags: ['Holidays', 'Midtown', 'Tourism'],
 			body: [
 				'<p>Bundled in parkas and wool hats, tens of thousands of New Yorkers and visitors filled the streets around Rockefeller Plaza on Wednesday night, cheering as more than 50,000 multicolored lights flickered to life on this year\u2019s 80-foot Norway spruce.</p>',
-				'<p>Police estimated that roughly 125,000 people passed through the pedestrian pens set up along Fifth and Sixth Avenues between 48th and 51st Streets \u2014 a record for the event, even as temperatures hovered near 24 degrees and wind chills dipped into the teens.</p>',
+				'<p>Police estimated that roughly 125,000 people passed through the pedestrian pens set up along Fifth and Sixth Avenues between 48th and 51st Streets - a record for the event, even as temperatures hovered near 24 degrees and wind chills dipped into the teens.</p>',
 				'<blockquote><p>We drove down from Albany at five in the morning to get a spot. My kids couldn\u2019t feel their toes, but the second it lit up, nobody cared.</p><cite>Renee Alvarado, visiting with her family</cite></blockquote>',
 				'<h3>A boost for Midtown businesses</h3>',
 				'<p>The tree, which traveled about 200 miles on a flatbed truck from a family farm in upstate New York, will remain lit daily from 5 a.m. to midnight through mid-January. On Christmas Day it will stay illuminated for 24 hours.</p>',
@@ -93,7 +93,7 @@ window.FN_NEWS = {
 			tags: ['MTA', 'Subway', 'Queens'],
 			body: [
 				'<p>Late-night riders on the 7 line will soon spend less time waiting on chilly elevated platforms. The Metropolitan Transportation Authority said on Thursday that it would extend express service on the line until 2 a.m. starting Monday, a pilot program that will run at least through the end of March.</p>',
-				'<p>Until now, express trains on the 7 stopped running shortly after 10 p.m., leaving late-shift workers \u2014 many of them restaurant, hospital and airport employees \u2014 to ride local trains that stop at every station between Flushing and Manhattan.</p>',
+				'<p>Until now, express trains on the 7 stopped running shortly after 10 p.m., leaving late-shift workers - many of them restaurant, hospital and airport employees - to ride local trains that stop at every station between Flushing and Manhattan.</p>',
 				'<h3>Why now</h3>',
 				'<p>Weekday ridership on the line has climbed back to roughly 92 percent of pre-pandemic levels, according to agency figures, with the fastest growth after 9 p.m. Officials said the extended service would cut late-night trips between Main Street and Hudson Yards by as much as 12 minutes.</p>',
 				'<blockquote><p>Our riders don\u2019t stop working at 10 o\u2019clock, so our service shouldn\u2019t either. This is a direct response to what we\u2019re seeing in the data and hearing on the platforms.</p><cite>Janet Liu, MTA spokeswoman (fictional)</cite></blockquote>',
@@ -114,7 +114,7 @@ window.FN_NEWS = {
 			caption: 'Construction on an affordable housing development in the South Bronx. (Illustration for demo purposes.)',
 			tags: ['Housing', 'City Council', 'Bronx'],
 			body: [
-				'<p>The New York City Council on Wednesday approved a sweeping plan to rezone 46 blocks along the Harlem River in the Bronx, paving the way for about 12,000 new homes \u2014 roughly two-thirds of them set aside as permanently affordable.</p>',
+				'<p>The New York City Council on Wednesday approved a sweeping plan to rezone 46 blocks along the Harlem River in the Bronx, paving the way for about 12,000 new homes - roughly two-thirds of them set aside as permanently affordable.</p>',
 				'<p>The plan, approved 44 to 6 after more than a year of negotiations, includes $2.4 billion in city funding for housing subsidies, sewer upgrades, a new 900-seat public school and a two-acre waterfront park.</p>',
 				'<h3>What the plan includes</h3>',
 				'<ul><li>About 8,000 apartments reserved for households earning between 30 and 80 percent of the area median income.</li><li>Anti-displacement legal services for existing tenants in the rezoned area.</li><li>Local hiring targets for construction jobs.</li><li>A new public library branch and community health clinic.</li></ul>',
@@ -162,7 +162,7 @@ window.FN_NEWS = {
 				'<h3>How the city is preparing</h3>',
 				'<p>The Department of Sanitation said it had about 700 salt spreaders and more than 2,000 plows ready to deploy, and that crews would begin pre-treating bridges and major highways on Saturday afternoon.</p>',
 				'<ul><li>Alternate-side parking rules may be suspended on Monday; check the city\u2019s 311 website before moving your car.</li><li>Property owners must clear sidewalks within four hours after snow stops falling.</li><li>Above-ground subway lines may run with delays; allow extra travel time.</li></ul>',
-				'<blockquote><p>It\u2019s the first real test of the season. The timing \u2014 overnight on a weekend \u2014 is about as good as we could ask for.</p><cite>Kevin O\u2019Brien, Sanitation Department deputy commissioner (fictional)</cite></blockquote>',
+				'<blockquote><p>It\u2019s the first real test of the season. The timing - overnight on a weekend - is about as good as we could ask for.</p><cite>Kevin O\u2019Brien, Sanitation Department deputy commissioner (fictional)</cite></blockquote>',
 				'<p>Central Park has not recorded measurable snow in December since 2020. Sunday\u2019s forecast high is 34 degrees, so whatever falls may not last long.</p>'
 			].join('')
 		},
@@ -183,7 +183,7 @@ window.FN_NEWS = {
 				'<h3>Top grossers of the week</h3>',
 				'<table><thead><tr><th>Show</th><th>Gross</th><th>Capacity</th></tr></thead><tbody><tr><td>The Last Ferry Home</td><td>$3.9M</td><td>102%</td></tr><tr><td>Neon Avenue</td><td>$3.4M</td><td>101%</td></tr><tr><td>Lights of Delancey</td><td>$2.8M</td><td>99%</td></tr></tbody></table>',
 				'<p><em>Show titles and figures are fictional and for demonstration only.</em></p>',
-				'<blockquote><p>You could feel it on 44th Street \u2014 the lines, the energy, the out-of-town accents. This is what Broadway is supposed to feel like in late November.</p><cite>Harold Kim, theater producer (fictional)</cite></blockquote>',
+				'<blockquote><p>You could feel it on 44th Street - the lines, the energy, the out-of-town accents. This is what Broadway is supposed to feel like in late November.</p><cite>Harold Kim, theater producer (fictional)</cite></blockquote>',
 				'<p>Industry analysts cautioned that January and February are historically the slowest months for ticket sales, and several productions have already announced closing dates for early in the new year.</p>'
 			].join('')
 		},
@@ -212,7 +212,7 @@ window.FN_NEWS = {
 			slug: 'brooklyn-bagel-shops-morning-ritual',
 			section: 'food',
 			title: 'Hand-Rolled and Kettle-Boiled: The Bagel Shops Keeping Brooklyn\u2019s Morning Ritual Alive',
-			excerpt: 'As rents climb and chains expand, a handful of family-run bakeries from Bensonhurst to Greenpoint are still boiling bagels the old way \u2014 and lines are out the door by 7 a.m.',
+			excerpt: 'As rents climb and chains expand, a handful of family-run bakeries from Bensonhurst to Greenpoint are still boiling bagels the old way - and lines are out the door by 7 a.m.',
 			author: 'sofia-greenberg',
 			date: '2026-12-01',
 			image: 'assets/images/news/bagels.webp',
@@ -224,9 +224,9 @@ window.FN_NEWS = {
 				'<p>\u201cIf you skip the boil, it\u2019s just round bread,\u201d said the owner, whose grandfather opened the shop in 1962. \u201cPeople can taste the difference, even if they can\u2019t explain it.\u201d</p>',
 				'<h3>The old way, by the numbers</h3>',
 				'<p>Each batch rests overnight in the walk-in refrigerator for a slow, cold fermentation, then is boiled for about 45 seconds a side in water sweetened with barley malt before baking on burlap-covered boards. The shop sells roughly 3,000 bagels on a typical Saturday.</p>',
-				'<blockquote><p>I\u2019ve lived in Seattle, Austin, Denver. Every time I come home, this is the first place I stop \u2014 before I even see my mother.</p><cite>A customer waiting in line on a Sunday morning</cite></blockquote>',
+				'<blockquote><p>I\u2019ve lived in Seattle, Austin, Denver. Every time I come home, this is the first place I stop - before I even see my mother.</p><cite>A customer waiting in line on a Sunday morning</cite></blockquote>',
 				'<p>Owners of several of the borough\u2019s older shops said rising rents, ingredient costs and competition from national chains have made the business harder than ever. Still, many say demand has never been higher, fueled in part by social media and visitors on food tours.</p>',
-				'<p>The verdict from the line outside? Everything bagel, scallion cream cheese, lox optional \u2014 and never, ever toasted.</p>'
+				'<p>The verdict from the line outside? Everything bagel, scallion cream cheese, lox optional - and never, ever toasted.</p>'
 			].join('')
 		},
 		{
@@ -241,7 +241,7 @@ window.FN_NEWS = {
 			caption: 'The reopened promenade along the East River, with the Midtown skyline across the water. (Illustration for demo purposes.)',
 			tags: ['Climate', 'Parks', 'Long Island City'],
 			body: [
-				'<p>After two years behind construction fences, a beloved stretch of the Long Island City waterfront reopened on Sunday with a new look \u2014 and a new job: holding back the East River.</p>',
+				'<p>After two years behind construction fences, a beloved stretch of the Long Island City waterfront reopened on Sunday with a new look - and a new job: holding back the East River.</p>',
 				'<p>The $180 million project raised the park\u2019s main promenade by about five feet, added a reinforced seawall and replaced lawns with three acres of salt-tolerant native grasses and shrubs designed to absorb stormwater.</p>',
 				'<h3>Built for the next storm</h3>',
 				'<p>City engineers said the redesign would protect the surrounding neighborhood from storm surges up to 16 feet above mean sea level, the height of the record surge recorded in Lower Manhattan during Hurricane Sandy in 2012.</p>',
