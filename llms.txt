@@ -1,6 +1,6 @@
-# Flash News — Ultra Fast Theme Preview
+# Fast News — Fast News Theme Preview
 
-> Interactive live preview of Ultra Fast, an ultra-fast, WordPress.org-compliant classic editorial WordPress theme, shown with sample New York City local news. All sample articles are fictional.
+> Interactive live preview of Fast News, an ultra-fast, WordPress.org-compliant classic editorial WordPress theme, shown with sample New York City local news. All sample articles are fictional.
 
 ## Core Pages
 

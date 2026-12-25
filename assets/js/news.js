@@ -1,22 +1,13 @@
 /**
- * Ultra Fast Live Preview — newsroom renderer.
+ * Fast News Live Preview — newsroom renderer.
  *
- * Renders the sample articles from news-data.js into the theme markup
- * (featured slideshow, post stream, single article, sidebar widgets and
- * "More Stories" band) and provides lightweight hash routing:
- *
- *   #story/<slug>     single article
- *   #section/<slug>   section archive (parent sections include children)
- *   #search/<query>   search results
- *   #home / empty     front page
- *
- * Loaded with `defer` BEFORE main.js so the slideshow initialises on the
- * rendered slides, and before preview.js which owns the view switching.
+ * Renders the sample NY-style articles from news-data.js into the Fast News
+ * theme markup and provides hash routing (#story/, #section/, #search/, #home).
  */
 (function () {
 	'use strict';
 
-	var DATA = window.UF_NEWS;
+	var DATA = window.FN_NEWS;
 	if (!DATA) {
 		return;
 	}
@@ -32,8 +23,6 @@
 	});
 
 	var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-
-	/* ---------- helpers ---------- */
 
 	function $(sel) {
 		return document.querySelector(sel);
@@ -63,7 +52,7 @@
 	function readingTime(article) {
 		var words = article.body.replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length;
 		var mins = Math.max(1, Math.ceil(words / 150));
-		return mins + (mins === 1 ? ' minute read' : ' minutes read');
+		return mins + ' min read';
 	}
 
 	function sectionName(slug) {
@@ -83,69 +72,69 @@
 	}
 
 	function catLink(slug) {
-		return '<a class="uf-cat-link" href="' + sectionHref(slug) + '">' + esc(sectionName(slug)) + '</a>';
+		return '<a class="fn-cat-link" href="' + sectionHref(slug) + '">' + esc(sectionName(slug)) + '</a>';
 	}
 
 	function metaHtml(a) {
-		return '<div class="uf-card-meta">' +
-			'<a class="uf-card-date-link" href="' + storyHref(a) + '"><time datetime="' + a.date + '">' + longDate(a.date) + '</time></a>' +
-			'<span class="uf-meta-dot" aria-hidden="true">&middot;</span>' +
-			'<span class="uf-reading-time">' + readingTime(a) + '</span>' +
+		return '<div class="fn-card-meta">' +
+			'<a class="fn-card-date-link" href="' + storyHref(a) + '"><time datetime="' + a.date + '">' + longDate(a.date) + '</time></a>' +
+			'<span class="fn-meta-dot" aria-hidden="true">&middot;</span>' +
+			'<span class="fn-reading-time">' + readingTime(a) + '</span>' +
 			'</div>';
 	}
 
-	/* ---------- templates ---------- */
-
 	function slideHtml(a, i, total) {
 		var eager = i === 0;
-		return '<article class="uf-slide" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + total + '" data-uf-slide>' +
-			'<a class="uf-slide-media" href="' + storyHref(a) + '" tabindex="-1" aria-hidden="true">' +
-				'<img class="uf-slide-img" src="' + a.image + '" alt="' + esc(a.alt) + '" width="800" height="600" ' +
+		return '<article class="fn-slide" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + total + '" data-fn-slide>' +
+			'<a class="fn-slide-media" href="' + storyHref(a) + '" tabindex="-1" aria-hidden="true">' +
+				'<img class="fn-slide-img" src="' + a.image + '" alt="' + esc(a.alt) + '" width="800" height="600" ' +
 				(eager ? 'loading="eager" decoding="sync" fetchpriority="high"' : 'loading="lazy" decoding="async"') + '>' +
 			'</a>' +
-			'<div class="uf-slide-body">' +
-				'<div class="uf-card-meta-top"><span class="uf-badge uf-badge-sticky">Featured</span>' + catLink(a.section) + '</div>' +
-				'<h2 class="uf-slide-title"><a href="' + storyHref(a) + '">' + esc(a.title) + '</a></h2>' +
-				'<div class="uf-card-excerpt"><p>' + esc(a.excerpt) + '</p></div>' +
-				'<footer class="uf-card-footer">' + metaHtml(a) + '<a class="uf-read-more" href="' + storyHref(a) + '">Read story</a></footer>' +
+			'<div class="fn-slide-body">' +
+				'<div class="fn-card-meta-top"><span class="fn-badge fn-badge-sticky">Featured</span>' + catLink(a.section) + '</div>' +
+				'<h2 class="fn-slide-title"><a href="' + storyHref(a) + '">' + esc(a.title) + '</a></h2>' +
+				'<div class="fn-card-excerpt"><p>' + esc(a.excerpt) + '</p></div>' +
+				'<footer class="fn-card-footer">' + metaHtml(a) + '<a class="fn-read-more" href="' + storyHref(a) + '">Read story</a></footer>' +
 			'</div>' +
 		'</article>';
 	}
 
 	function dotHtml(i) {
-		return '<button type="button" class="uf-slider-dot' + (i === 0 ? ' is-active' : '') + '" data-uf-dot="' + i + '" aria-label="Show slide ' + (i + 1) + '" aria-current="' + (i === 0) + '"></button>';
+		return '<button type="button" class="fn-slider-dot' + (i === 0 ? ' is-active' : '') + '" data-fn-dot="' + i + '" aria-label="Show slide ' + (i + 1) + '" aria-current="' + (i === 0) + '"></button>';
 	}
 
-	function cardHtml(a) {
-		return '<article class="uf-card uf-surface">' +
-			'<a class="uf-card-media" href="' + storyHref(a) + '" tabindex="-1" aria-hidden="true">' +
-				'<img class="uf-card-img" src="' + a.image + '" alt="' + esc(a.alt) + '" width="800" height="600" loading="lazy" decoding="async">' +
+	function cardHtml(a, idx) {
+		var eager = idx < 2;
+		return '<article class="fn-card fn-surface">' +
+			'<a class="fn-card-media" href="' + storyHref(a) + '" tabindex="-1" aria-hidden="true">' +
+				'<img class="fn-card-img" src="' + a.image + '" alt="' + esc(a.alt) + '" width="800" height="600" ' +
+				(eager ? 'loading="eager" decoding="async"' : 'loading="lazy" decoding="async"') + '>' +
 			'</a>' +
-			'<div class="uf-card-body">' +
-				'<div class="uf-card-meta-top">' + catLink(a.section) + '</div>' +
-				'<h2 class="uf-card-title"><a href="' + storyHref(a) + '">' + esc(a.title) + '</a></h2>' +
-				'<div class="uf-card-excerpt"><p>' + esc(a.excerpt) + '</p></div>' +
-				'<footer class="uf-card-footer">' + metaHtml(a) + '<a class="uf-read-more" href="' + storyHref(a) + '">Read article</a></footer>' +
+			'<div class="fn-card-body">' +
+				'<div class="fn-card-meta-top">' + catLink(a.section) + '</div>' +
+				'<h2 class="fn-card-title"><a href="' + storyHref(a) + '">' + esc(a.title) + '</a></h2>' +
+				'<div class="fn-card-excerpt"><p>' + esc(a.excerpt) + '</p></div>' +
+				'<footer class="fn-card-footer">' + metaHtml(a) + '<a class="fn-read-more" href="' + storyHref(a) + '">Read article</a></footer>' +
 			'</div>' +
 		'</article>';
 	}
 
 	function miniHtml(a) {
-		return '<li class="uf-mini-item">' +
-			'<a class="uf-mini-thumb" href="' + storyHref(a) + '" tabindex="-1" aria-hidden="true"><img src="' + a.image + '" alt="" width="56" height="56" loading="lazy"></a>' +
-			'<div class="uf-mini-body">' +
-				'<a class="uf-mini-title" href="' + storyHref(a) + '">' + esc(a.title) + '</a>' +
-				'<time class="uf-mini-date" datetime="' + a.date + '">' + shortDate(a.date) + '</time>' +
+		return '<li class="fn-mini-item">' +
+			'<a class="fn-mini-thumb" href="' + storyHref(a) + '" tabindex="-1" aria-hidden="true"><img src="' + a.image + '" alt="" width="60" height="60" loading="lazy"></a>' +
+			'<div class="fn-mini-body">' +
+				'<a class="fn-mini-title" href="' + storyHref(a) + '">' + esc(a.title) + '</a>' +
+				'<time class="fn-mini-date" datetime="' + a.date + '">' + shortDate(a.date) + '</time>' +
 			'</div>' +
 		'</li>';
 	}
 
 	function storyCardHtml(a) {
-		return '<article class="uf-story-card uf-surface">' +
-			'<a class="uf-story-media" href="' + storyHref(a) + '"><img class="uf-story-img" src="' + a.image + '" alt="" width="800" height="600" loading="lazy"></a>' +
-			'<div class="uf-story-body">' +
-				'<span class="uf-cat-label">' + esc(sectionName(a.section)) + '</span>' +
-				'<h3 class="uf-story-title"><a href="' + storyHref(a) + '">' + esc(a.title) + '</a></h3>' +
+		return '<article class="fn-story-card fn-surface">' +
+			'<a class="fn-story-media" href="' + storyHref(a) + '"><img class="fn-story-img" src="' + a.image + '" alt="" width="800" height="600" loading="lazy"></a>' +
+			'<div class="fn-story-body">' +
+				'<span class="fn-cat-label">' + esc(sectionName(a.section)) + '</span>' +
+				'<h3 class="fn-story-title"><a href="' + storyHref(a) + '">' + esc(a.title) + '</a></h3>' +
 			'</div>' +
 		'</article>';
 	}
@@ -153,47 +142,47 @@
 	function singleHtml(a) {
 		var author = AUTHORS[a.author] || { name: 'Staff', bio: '' };
 		var sec = SECTIONS[a.section] || {};
-		var crumbs = '<li class="uf-breadcrumb-item"><a href="#home" data-view-btn="home">Home</a></li>';
+		var crumbs = '<li class="fn-breadcrumb-item"><a href="#home" data-view-btn="home">Home</a></li>';
 		if (sec.parent) {
-			crumbs += '<li class="uf-breadcrumb-item"><span class="uf-breadcrumb-sep" aria-hidden="true">&rsaquo;</span><a href="' + sectionHref(sec.parent) + '">' + esc(sectionName(sec.parent)) + '</a></li>';
+			crumbs += '<li class="fn-breadcrumb-item"><span class="fn-breadcrumb-sep" aria-hidden="true">&rsaquo;</span><a href="' + sectionHref(sec.parent) + '">' + esc(sectionName(sec.parent)) + '</a></li>';
 		}
-		crumbs += '<li class="uf-breadcrumb-item"><span class="uf-breadcrumb-sep" aria-hidden="true">&rsaquo;</span><a href="' + sectionHref(a.section) + '">' + esc(sectionName(a.section)) + '</a></li>';
-		crumbs += '<li class="uf-breadcrumb-item"><span class="uf-breadcrumb-sep" aria-hidden="true">&rsaquo;</span><span class="uf-breadcrumb-current" aria-current="page">' + esc(a.title) + '</span></li>';
+		crumbs += '<li class="fn-breadcrumb-item"><span class="fn-breadcrumb-sep" aria-hidden="true">&rsaquo;</span><a href="' + sectionHref(a.section) + '">' + esc(sectionName(a.section)) + '</a></li>';
+		crumbs += '<li class="fn-breadcrumb-item"><span class="fn-breadcrumb-sep" aria-hidden="true">&rsaquo;</span><span class="fn-breadcrumb-current" aria-current="page">' + esc(a.title) + '</span></li>';
 
 		var tags = a.tags.map(function (t) {
-			return '<li><a class="uf-tag-chip" href="#search/' + encodeURIComponent(t) + '">' + esc(t) + '</a></li>';
+			return '<li><a class="fn-tag-chip" href="#search/' + encodeURIComponent(t) + '">' + esc(t) + '</a></li>';
 		}).join('');
 
-		return '<nav class="uf-breadcrumbs" aria-label="Breadcrumb"><ol class="uf-breadcrumb-list">' + crumbs + '</ol></nav>' +
-			'<article class="uf-single-article uf-surface">' +
-				'<header class="uf-entry-header">' +
-					'<div class="uf-entry-cats">' + catLink(a.section) + '</div>' +
-					'<h2 class="uf-entry-title">' + esc(a.title) + '</h2>' +
-					'<p class="uf-entry-dek">' + esc(a.excerpt) + '</p>' +
-					'<div class="uf-entry-meta">' +
+		return '<nav class="fn-breadcrumbs" aria-label="Breadcrumb"><ol class="fn-breadcrumb-list">' + crumbs + '</ol></nav>' +
+			'<article class="fn-single-article fn-surface">' +
+				'<header class="fn-entry-header">' +
+					'<div class="fn-entry-cats">' + catLink(a.section) + '</div>' +
+					'<h2 class="fn-entry-title">' + esc(a.title) + '</h2>' +
+					'<p class="fn-entry-dek">' + esc(a.excerpt) + '</p>' +
+					'<div class="fn-entry-meta">' +
 						'<span>By <a href="#search/' + encodeURIComponent(author.name) + '">' + esc(author.name) + '</a></span>' +
-						'<span class="uf-meta-dot" aria-hidden="true">&middot;</span>' +
+						'<span class="fn-meta-dot" aria-hidden="true">&middot;</span>' +
 						'<time datetime="' + a.date + '">' + longDate(a.date) + '</time>' +
-						'<span class="uf-meta-dot" aria-hidden="true">&middot;</span>' +
+						'<span class="fn-meta-dot" aria-hidden="true">&middot;</span>' +
 						'<span>' + readingTime(a) + '</span>' +
 					'</div>' +
 				'</header>' +
-				'<figure class="uf-entry-hero">' +
-					'<img class="uf-hero-img" src="' + a.image + '" alt="' + esc(a.alt) + '" width="800" height="600" decoding="async">' +
-					'<figcaption class="uf-hero-caption">' + esc(a.caption) + '</figcaption>' +
+				'<figure class="fn-entry-hero">' +
+					'<img class="fn-hero-img" src="' + a.image + '" alt="' + esc(a.alt) + '" width="800" height="600" decoding="async">' +
+					'<figcaption class="fn-hero-caption">' + esc(a.caption) + '</figcaption>' +
 				'</figure>' +
-				'<div class="entry-content uf-entry-content">' + a.body + '</div>' +
-				'<footer class="uf-entry-footer">' +
-					'<span class="uf-tags-label">Tagged:</span>' +
-					'<ul class="uf-tag-list">' + tags + '</ul>' +
+				'<div class="entry-content fn-entry-content">' + a.body + '</div>' +
+				'<footer class="fn-entry-footer">' +
+					'<span class="fn-tags-label">Tagged:</span>' +
+					'<ul class="fn-tag-list">' + tags + '</ul>' +
 				'</footer>' +
-				'<p class="uf-demo-note">Sample article for the Ultra Fast theme preview. All people, quotes and figures are fictional.</p>' +
+				'<p class="fn-demo-note">Sample article for the Fast News theme preview. All people, quotes and figures are fictional.</p>' +
 			'</article>' +
-			'<section class="uf-author-box uf-surface" aria-label="About the Author">' +
-				'<div class="uf-author-avatar-wrap"><img class="uf-author-avatar" src="assets/images/default-avatar.svg" alt="' + esc(author.name) + '" width="64" height="64"></div>' +
-				'<div class="uf-author-info">' +
-					'<h3 class="uf-author-name"><a href="#search/' + encodeURIComponent(author.name) + '">' + esc(author.name) + '</a></h3>' +
-					'<p class="uf-author-bio">' + esc(author.bio) + '</p>' +
+			'<section class="fn-author-box fn-surface" aria-label="About the Author">' +
+				'<div class="fn-author-avatar-wrap"><img class="fn-author-avatar" src="assets/images/default-avatar.svg" alt="' + esc(author.name) + '" width="64" height="64"></div>' +
+				'<div class="fn-author-info">' +
+					'<h3 class="fn-author-name"><a href="#search/' + encodeURIComponent(author.name) + '">' + esc(author.name) + '</a></h3>' +
+					'<p class="fn-author-bio">' + esc(author.bio) + '</p>' +
 				'</div>' +
 			'</section>';
 	}
@@ -227,11 +216,9 @@
 			if (!count) {
 				return '';
 			}
-			return '<li><a class="uf-topic-chip" href="' + sectionHref(key) + '"><span>' + esc(sectionName(key)) + '</span><span class="uf-topic-count">' + count + '</span></a></li>';
+			return '<li><a class="fn-topic-chip" href="' + sectionHref(key) + '"><span>' + esc(sectionName(key)) + '</span><span class="fn-topic-count">' + count + '</span></a></li>';
 		}).join('');
 	}
-
-	/* ---------- initial render (before main.js binds the slider) ---------- */
 
 	var featured = ARTICLES.filter(function (a) {
 		return a.featured;
@@ -256,7 +243,7 @@
 		var box = $('[data-news-single]');
 		if (box) box.innerHTML = singleHtml(a);
 		var related = ARTICLES.filter(function (x) {
-			return x.slug !== a.slug && (x.section === a.section || SECTIONS[x.section].parent === SECTIONS[a.section].parent && SECTIONS[a.section].parent);
+			return x.slug !== a.slug && (x.section === a.section || (SECTIONS[x.section].parent === SECTIONS[a.section].parent && SECTIONS[a.section].parent));
 		});
 		ARTICLES.forEach(function (x) {
 			if (x.slug !== a.slug && related.indexOf(x) === -1) related.push(x);
@@ -267,11 +254,9 @@
 
 	renderSingle(ARTICLES[0]);
 
-	/* ---------- routing ---------- */
-
 	function setView(view) {
-		if (typeof window.ufPreviewSetView === 'function') {
-			window.ufPreviewSetView(view);
+		if (typeof window.fnPreviewSetView === 'function') {
+			window.fnPreviewSetView(view);
 		}
 	}
 
@@ -292,20 +277,20 @@
 			if (archive) archive.hidden = true;
 			if (stream) stream.innerHTML = regular.map(cardHtml).join('');
 			markNav('home');
-			document.title = DATA.site.name + ' \u2014 ' + DATA.site.tagline + ' | Ultra Fast Preview';
+			document.title = DATA.site.name + ' \u2014 ' + DATA.site.tagline + ' | WordPress Theme Preview';
 			setView('home');
 			return;
 		}
 		if (slider) slider.hidden = true;
 		if (archive) {
 			archive.hidden = false;
-			archive.innerHTML = '<h1 class="uf-archive-title">' + opts.title + '</h1>' +
-				'<p class="uf-archive-desc">' + opts.desc + '</p>';
+			archive.innerHTML = '<h1 class="fn-archive-title">' + opts.title + '</h1>' +
+				'<p class="fn-archive-desc">' + opts.desc + '</p>';
 		}
 		if (stream) {
 			stream.innerHTML = opts.items.length
 				? opts.items.map(cardHtml).join('')
-				: '<section class="uf-empty-state uf-surface"><h2 class="uf-empty-title">No stories found</h2><p>Try another keyword, or browse the sections in the menu above.</p><p><a class="uf-btn uf-btn-primary" href="#home">Back to the front page</a></p></section>';
+				: '<section class="fn-empty-state fn-surface"><h2 class="fn-empty-title">No stories found</h2><p>Try another keyword, or browse the sections in the menu above.</p><p><a class="fn-btn fn-btn-primary" href="#home">Back to the front page</a></p></section>';
 		}
 		markNav(opts.navKey || '');
 		document.title = opts.docTitle + ' | ' + DATA.site.name;
@@ -364,12 +349,10 @@
 		if (kind === '' || kind === 'home' || kind === 'top') {
 			showHome(null);
 		}
-		/* Any other hash (e.g. #contact) is a normal in-page anchor. */
 	}
 
 	window.addEventListener('hashchange', route);
 
-	/* Re-clicking the current hash or clicking the preview bar Home button should still navigate cleanly. */
 	document.addEventListener('click', function (event) {
 		var viewBtn = event.target.closest && event.target.closest('[data-view-btn="home"]');
 		if (viewBtn && viewBtn.tagName === 'BUTTON') {
@@ -387,28 +370,25 @@
 			event.preventDefault();
 			route();
 		}
-		/* Close the mobile menu after choosing a section. */
-		var menuToggle = document.getElementById('uf-menu-toggle');
-		if (menuToggle && menuToggle.getAttribute('aria-expanded') === 'true' && link.closest('#uf-primary-nav')) {
+		var menuToggle = document.getElementById('fn-menu-toggle');
+		if (menuToggle && menuToggle.getAttribute('aria-expanded') === 'true' && link.closest('#fn-primary-nav')) {
 			menuToggle.click();
 		}
 	});
 
-	/* Every search form on the page routes to #search/<query>. */
 	document.addEventListener('submit', function (event) {
 		var form = event.target;
-		if (!form.classList || !form.classList.contains('uf-search-form')) return;
+		if (!form.classList || !form.classList.contains('fn-search-form')) return;
 		event.preventDefault();
 		var input = form.querySelector('input[type="search"]');
 		var q = input ? input.value.trim() : '';
 		if (!q) return;
-		var popover = document.getElementById('uf-search-popover');
-		var toggle = document.getElementById('uf-search-toggle');
+		var popover = document.getElementById('fn-search-popover');
+		var toggle = document.getElementById('fn-search-toggle');
 		if (popover && !popover.hidden && toggle) toggle.click();
 		window.location.hash = '#search/' + encodeURIComponent(q);
 	});
 
-	/* Initial route runs after preview.js (all deferred scripts) has executed. */
 	document.addEventListener('DOMContentLoaded', function () {
 		if (window.location.hash) route();
 	});

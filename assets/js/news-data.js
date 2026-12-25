@@ -1,13 +1,13 @@
 /**
- * Ultra Fast Live Preview — sample newsroom content.
+ * Fast News Live Preview — sample newsroom content.
  *
  * All articles, people, quotes and figures below are FICTIONAL and exist only
- * to demonstrate the Ultra Fast WordPress theme layout with New York–style
+ * to demonstrate the Fast News WordPress theme layout with New York–style
  * local news coverage. Edit this file to change the demo content.
  */
-window.UF_NEWS = {
+window.FN_NEWS = {
 	site: {
-		name: 'Flash News',
+		name: 'Fast News',
 		tagline: 'New York City News'
 	},
 

@@ -1,70 +1,74 @@
 /**
- * Ultra Fast Interactive Preview Controller.
- * Mirrors the exact :root token calculations from inc/settings.php.
+ * Fast News Interactive Preview Controller.
+ * Mirrors the exact :root token calculations from inc/customizer.php.
  */
 (function () {
 	'use strict';
 
 	var PRESETS = {
+		'editorial-newsprint': {
+			canvas_bg: '#f9f8f5',
+			surface_bg: '#ffffff',
+			surface_subtle: '#f1eee8',
+			accent: '#b91c1c',
+			accent_hover: '#991b1b',
+			heading: '#161615',
+			body: '#2e2d2b',
+			muted: '#66625b',
+			glass_opacity: 100,
+			glass_blur: 0,
+			box_radius: 4,
+			borderless: false,
+			ambient_glow: false
+		},
+		'navy-dispatch': {
+			canvas_bg: '#ffffff',
+			surface_bg: '#ffffff',
+			surface_subtle: '#f3f5f8',
+			accent: '#1d3557',
+			accent_hover: '#14263f',
+			heading: '#161615',
+			body: '#2e2d2b',
+			muted: '#59606b',
+			glass_opacity: 100,
+			glass_blur: 0,
+			box_radius: 4,
+			borderless: false,
+			ambient_glow: false
+		},
 		'liquid-glass': {
 			canvas_bg: '#f5f8fc',
 			surface_bg: '#ffffff',
-			accent: '#0369a1',
-			accent_hover: '#075985',
-			heading: '#0f172a',
-			body: '#1e293b',
-			muted: '#475569',
+			surface_subtle: '#eef3f8',
+			accent: '#1d3557',
+			accent_hover: '#14263f',
+			heading: '#161615',
+			body: '#2e2d2b',
+			muted: '#59606b',
 			glass_opacity: 22,
 			glass_blur: 24,
 			box_radius: 12,
 			borderless: true,
 			ambient_glow: true
 		},
-		'default-white': {
-			canvas_bg: '#ffffff',
-			surface_bg: '#ffffff',
-			accent: '#1d4ed8',
-			accent_hover: '#1e40af',
-			heading: '#0f172a',
-			body: '#334155',
-			muted: '#475569',
+		'dark-edition': {
+			canvas_bg: '#141413',
+			surface_bg: '#1e1d1b',
+			surface_subtle: '#262522',
+			accent: '#ef6b6b',
+			accent_hover: '#f58d8d',
+			heading: '#f4f2ec',
+			body: '#d6d2c9',
+			muted: '#a39e93',
 			glass_opacity: 100,
 			glass_blur: 0,
-			box_radius: 10,
+			box_radius: 4,
 			borderless: false,
 			ambient_glow: false
-		},
-		'flat-box': {
-			canvas_bg: '#f4f4f0',
-			surface_bg: '#ffffff',
-			accent: '#b93815',
-			accent_hover: '#932a0e',
-			heading: '#18181b',
-			body: '#3f3f46',
-			muted: '#52525b',
-			glass_opacity: 100,
-			glass_blur: 0,
-			box_radius: 0,
-			borderless: false,
-			ambient_glow: false
-		},
-		'midnight-glass': {
-			canvas_bg: '#0b1117',
-			surface_bg: '#1e293b',
-			accent: '#38bdf8',
-			accent_hover: '#7dd3fc',
-			heading: '#f8fafc',
-			body: '#cbd5e1',
-			muted: '#94a3b8',
-			glass_opacity: 24,
-			glass_blur: 20,
-			box_radius: 12,
-			borderless: false,
-			ambient_glow: true
 		}
 	};
 
-	var state = Object.assign({ preset: 'liquid-glass', sidebar: 'right', view: 'home' }, PRESETS['liquid-glass']);
+	var state = Object.assign({ preset: 'editorial-newsprint', sidebar: 'right', view: 'home' }, PRESETS['editorial-newsprint']);
 
 	function hexToRgb(hex) {
 		var clean = String(hex || '#ffffff').replace('#', '');
@@ -95,57 +99,79 @@
 	function applyTokens() {
 		var root = document.documentElement;
 		var isDark = luminance(state.canvas_bg) < 0.2;
+		var isGlass = state.preset === 'liquid-glass' || Number(state.glass_blur) > 0 || Number(state.glass_opacity) < 100;
 		var alpha = Math.max(0.05, Math.min(1, Number(state.glass_opacity) / 100));
 		var alphaStrong = Math.min(1, alpha + (isDark ? 0.30 : 0.16));
 		var alphaSubtle = Math.max(0.08, alpha * 0.65);
-		var accentInk = luminance(state.accent) > 0.38 ? '#0b1117' : '#ffffff';
+		var accentInk = luminance(state.accent) > 0.25 ? '#141413' : '#ffffff';
+		var surfaceSubtle = state.surface_subtle || (isDark ? '#262522' : '#f1eee8');
+		var radius = Number(state.box_radius);
+		var radiusChip = radius <= 4 ? Math.min(2, radius) : Math.max(2, radius - 4);
 
-		root.style.setProperty('--uf-canvas', state.canvas_bg);
-		root.style.setProperty('--uf-surface-hex', state.surface_bg);
-		root.style.setProperty('--uf-surface-rgb', hexToRgb(state.surface_bg).join(', '));
-		root.style.setProperty('--uf-accent', state.accent);
-		root.style.setProperty('--uf-accent-rgb', hexToRgb(state.accent).join(', '));
-		root.style.setProperty('--uf-accent-hover', state.accent_hover);
-		root.style.setProperty('--uf-accent-ink', accentInk);
-		root.style.setProperty('--uf-heading', state.heading);
-		root.style.setProperty('--uf-body', state.body);
-		root.style.setProperty('--uf-muted', state.muted);
-		root.style.setProperty('--uf-glass-alpha', alpha.toFixed(2));
-		root.style.setProperty('--uf-glass-alpha-strong', alphaStrong.toFixed(2));
-		root.style.setProperty('--uf-glass-alpha-subtle', alphaSubtle.toFixed(2));
-		root.style.setProperty('--uf-glass-blur', state.glass_blur + 'px');
-		root.style.setProperty('--uf-radius', state.box_radius + 'px');
-		root.style.setProperty('--uf-radius-sm', Math.max(0, state.box_radius - 2) + 'px');
-		root.style.setProperty('--uf-border', isDark ? 'rgba(226, 232, 240, 0.15)' : 'rgba(255, 255, 255, 0.72)');
-		root.style.setProperty('--uf-border-strong', isDark ? 'rgba(226, 232, 240, 0.25)' : 'rgba(15, 23, 42, 0.15)');
-		root.style.setProperty('--uf-input-bg', isDark ? 'rgba(15, 23, 42, 0.58)' : 'rgba(255, 255, 255, 0.48)');
-		root.style.setProperty('--uf-code-bg', isDark ? 'rgba(148, 163, 184, 0.16)' : 'rgba(15, 23, 42, 0.055)');
-		root.style.setProperty(
-			'--uf-shadow',
-			isDark
-				? '0 16px 38px -14px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.14)'
-				: '0 14px 36px -14px rgba(15, 23, 42, 0.12), 0 2px 8px -2px rgba(15, 23, 42, 0.05), inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 1px 0 0 rgba(255, 255, 255, 0.68), inset 0 -1px 0 rgba(148, 163, 184, 0.20)'
-		);
+		var borderColor, borderStrong, inputBg, codeBg, shadow;
+		if (isDark) {
+			borderColor = 'rgba(244, 242, 236, 0.14)';
+			borderStrong = 'rgba(244, 242, 236, 0.34)';
+			inputBg = '#1e1d1b';
+			codeBg = 'rgba(244, 242, 236, 0.09)';
+			shadow = isGlass ? '0 16px 38px -14px rgba(0, 0, 0, 0.60), inset 0 1px 0 rgba(255, 255, 255, 0.08)' : 'none';
+		} else if (isGlass) {
+			borderColor = 'rgba(255, 255, 255, 0.72)';
+			borderStrong = 'rgba(22, 22, 21, 0.16)';
+			inputBg = 'rgba(255, 255, 255, 0.56)';
+			codeBg = 'rgba(22, 22, 21, 0.055)';
+			shadow = '0 14px 36px -14px rgba(22, 22, 21, 0.12), 0 2px 8px -2px rgba(22, 22, 21, 0.05), inset 0 1.5px 0 rgba(255, 255, 255, 0.96), inset 1px 0 0 rgba(255, 255, 255, 0.68), inset 0 -1px 0 rgba(148, 163, 184, 0.20)';
+		} else {
+			borderColor = '#e3dfd6';
+			borderStrong = '#161615';
+			inputBg = surfaceSubtle;
+			codeBg = surfaceSubtle;
+			shadow = 'none';
+		}
+
+		root.style.setProperty('--fn-canvas', state.canvas_bg);
+		root.style.setProperty('--fn-surface-hex', state.surface_bg);
+		root.style.setProperty('--fn-surface-subtle', surfaceSubtle);
+		root.style.setProperty('--fn-surface-rgb', hexToRgb(state.surface_bg).join(', '));
+		root.style.setProperty('--fn-accent', state.accent);
+		root.style.setProperty('--fn-accent-rgb', hexToRgb(state.accent).join(', '));
+		root.style.setProperty('--fn-accent-hover', state.accent_hover);
+		root.style.setProperty('--fn-accent-ink', accentInk);
+		root.style.setProperty('--fn-heading', state.heading);
+		root.style.setProperty('--fn-body', state.body);
+		root.style.setProperty('--fn-muted', state.muted);
+		root.style.setProperty('--fn-glass-alpha', alpha.toFixed(2));
+		root.style.setProperty('--fn-glass-alpha-strong', alphaStrong.toFixed(2));
+		root.style.setProperty('--fn-glass-alpha-subtle', alphaSubtle.toFixed(2));
+		root.style.setProperty('--fn-glass-blur', state.glass_blur + 'px');
+		root.style.setProperty('--fn-radius', radius + 'px');
+		root.style.setProperty('--fn-radius-sm', radiusChip + 'px');
+		root.style.setProperty('--fn-border', borderColor);
+		root.style.setProperty('--fn-border-strong', borderStrong);
+		root.style.setProperty('--fn-input-bg', inputBg);
+		root.style.setProperty('--fn-code-bg', codeBg);
+		root.style.setProperty('--fn-shadow', shadow);
 
 		document.body.classList.remove(
-			'uf-preset-liquid-glass',
-			'uf-preset-default-white',
-			'uf-preset-flat-box',
-			'uf-preset-midnight-glass',
-			'uf-sidebar-right',
-			'uf-sidebar-left',
-			'uf-sidebar-none'
+			'fn-preset-editorial-newsprint',
+			'fn-preset-navy-dispatch',
+			'fn-preset-liquid-glass',
+			'fn-preset-dark-edition',
+			'fn-sidebar-right',
+			'fn-sidebar-left',
+			'fn-sidebar-none'
 		);
-		document.body.classList.add('uf-preset-' + state.preset, 'uf-sidebar-' + state.sidebar);
-		document.body.classList.toggle('uf-borderless', Boolean(state.borderless));
-		document.body.classList.toggle('uf-ambient-on', Boolean(state.ambient_glow));
-		document.body.classList.toggle('uf-dark', isDark);
+		document.body.classList.add('fn-preset-' + state.preset, 'fn-sidebar-' + state.sidebar);
+		document.body.classList.toggle('fn-glass-mode', isGlass);
+		document.body.classList.toggle('fn-borderless', Boolean(state.borderless));
+		document.body.classList.toggle('fn-ambient-on', Boolean(state.ambient_glow));
+		document.body.classList.toggle('fn-dark', isDark);
 
-		var ambient = document.querySelector('.uf-ambient-layer');
+		var ambient = document.querySelector('.fn-ambient-layer');
 		if (ambient) {
 			ambient.hidden = !state.ambient_glow;
 		}
-		var sidebar = document.getElementById('uf-sidebar');
+		var sidebar = document.getElementById('fn-sidebar');
 		if (sidebar) {
 			sidebar.hidden = state.sidebar === 'none' || state.view === '404';
 		}
@@ -156,15 +182,15 @@
 		document.querySelectorAll('[data-view-btn]').forEach(function (btn) {
 			btn.classList.toggle('is-active', btn.getAttribute('data-view-btn') === state.view);
 		});
-		document.querySelectorAll('.uf-view-panel').forEach(function (panel) {
+		document.querySelectorAll('.fn-view-panel').forEach(function (panel) {
 			panel.hidden = panel.getAttribute('data-view-panel') !== state.view;
 		});
 
-		var layout = document.getElementById('uf-preview-layout');
+		var layout = document.getElementById('fn-preview-layout');
 		if (layout) {
-			layout.classList.toggle('uf-layout-centered', state.view === '404');
+			layout.classList.toggle('fn-layout-centered', state.view === '404');
 		}
-		var moreStories = document.getElementById('uf-more-stories-band');
+		var moreStories = document.getElementById('fn-more-stories-band');
 		if (moreStories) {
 			moreStories.hidden = state.view !== 'single';
 		}
@@ -199,15 +225,6 @@
 		btn.addEventListener('click', function () {
 			state.view = btn.getAttribute('data-view-btn');
 			applyTokens();
-		});
-	});
-
-	document.querySelectorAll('[data-open-single]').forEach(function (link) {
-		link.addEventListener('click', function (event) {
-			event.preventDefault();
-			state.view = 'single';
-			applyTokens();
-			window.scrollTo({ top: 0, behavior: 'smooth' });
 		});
 	});
 
@@ -260,10 +277,9 @@
 		});
 	}
 
-	// Support deterministic URL parameters for automated screenshot capture.
 	var params = new URLSearchParams(window.location.search);
 	if (params.get('capture')) {
-		document.body.classList.add('uf-capture-mode');
+		document.body.classList.add('fn-capture-mode');
 	}
 	if (params.get('preset') && PRESETS[params.get('preset')]) {
 		setPreset(params.get('preset'));
@@ -275,8 +291,7 @@
 		state.sidebar = params.get('sidebar');
 	}
 
-	// Hook used by news.js hash routing (#story/…, #section/…, #search/…).
-	window.ufPreviewSetView = function (view) {
+	window.fnPreviewSetView = function (view) {
 		state.view = view;
 		applyTokens();
 	};
