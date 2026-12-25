@@ -10,7 +10,7 @@
 defined( 'ABSPATH' ) || exit;
 
 if ( ! defined( 'FAST_NEWS_VERSION' ) ) {
-	define( 'FAST_NEWS_VERSION', '1.0.0' );
+	define( 'FAST_NEWS_VERSION', '1.0.1' );
 }
 
 require_once get_template_directory() . '/inc/customizer.php';

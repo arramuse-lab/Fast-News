@@ -2,7 +2,7 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Fast News 1.0.0\n"
+"Project-Id-Version: Fast News 1.0.1\n"
 "Report-Msgid-Bugs-To: https://www.digitaluna.co.id/fast-news/\n"
 "POT-Creation-Date: 2026-12-25 06:29+0000\n"
 "MIME-Version: 1.0\n"

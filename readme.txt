@@ -3,7 +3,7 @@ Contributors: arramuse
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, news, one-column, two-columns, left-sidebar, right-sidebar, block-patterns, block-styles, custom-background, custom-colors, custom-header, custom-logo, custom-menu, editor-style, featured-images, sticky-post, theme-options, threaded-comments, translation-ready
@@ -56,6 +56,9 @@ Yes. Fast News declares WooCommerce support and wraps shop and product pages ins
 Fast News does not collect, store, or transmit personal visitor data. It includes zero analytics, zero telemetry, zero remote font requests, and zero third-party tracking scripts.
 
 == Changelog ==
+
+= 1.0.1 =
+* Compressed `screenshot.png` (1200x900 PNG) from 648 KB to 195 KB to reduce package size and clear the Theme Check file size warning.
 
 = 1.0.0 =
 * Initial release of Fast News with Warm Newsprint editorial design as default, four 1-click Customizer presets, self-hosted Newsreader and IBM Plex WOFF2 fonts, Featured Articles slideshow, full keyboard focus-trap accessibility, WooCommerce layout wrappers, and native WordPress Customizer controls.

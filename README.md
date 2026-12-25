@@ -9,7 +9,7 @@
 
 - **Theme Homepage:** [https://www.digitaluna.co.id/fast-news/](https://www.digitaluna.co.id/fast-news/)
 - **Interactive Live Preview:** [https://arramuse-lab.github.io/Fast-News/](https://arramuse-lab.github.io/Fast-News/)
-- **Download Clean ZIP (`fast-news.zip`):** [Latest Release (`v1.0.0`)](https://github.com/arramuse-lab/Fast-News/releases/latest) · [Direct Download](https://github.com/arramuse-lab/Fast-News/raw/downloads/fast-news.zip)
+- **Download Clean ZIP (`fast-news.zip`):** [Latest Release (`v1.0.1`)](https://github.com/arramuse-lab/Fast-News/releases/latest) · [Direct Download](https://github.com/arramuse-lab/Fast-News/raw/downloads/fast-news.zip)
 - **Author:** [Komara](https://www.digitaluna.co.id/)
 
 ![Fast News Editorial Newsprint Preview](screenshot.png)
