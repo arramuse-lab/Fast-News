@@ -2,36 +2,36 @@
 /**
  * Accessible breadcrumb navigation template part.
  *
- * @package Ultra Fast
+ * @package Fast_News
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$ultra_fast_opts = ultra_fast_get_options();
-if ( empty( $ultra_fast_opts['show_breadcrumbs'] ) ) {
+$fast_news_opts = fast_news_get_options();
+if ( empty( $fast_news_opts['show_breadcrumbs'] ) ) {
 	return;
 }
 
-$ultra_fast_items = ultra_fast_get_breadcrumb_items();
-if ( empty( $ultra_fast_items ) ) {
+$fast_news_items = fast_news_get_breadcrumb_items();
+if ( empty( $fast_news_items ) ) {
 	return;
 }
 
-$ultra_fast_svg = ultra_fast_allowed_svg_tags();
+$fast_news_svg = fast_news_allowed_svg_tags();
 ?>
-<nav class="uf-breadcrumbs" aria-label="<?php esc_attr_e( 'Breadcrumb', 'ultra-fast' ); ?>">
-	<ol class="uf-breadcrumb-list">
-		<?php foreach ( $ultra_fast_items as $ultra_fast_idx => $ultra_fast_item ) : ?>
-			<li class="uf-breadcrumb-item">
-				<?php if ( $ultra_fast_idx > 0 ) : ?>
-					<span class="uf-breadcrumb-sep" aria-hidden="true">
-						<?php echo wp_kses( ultra_fast_icon_svg( 'chevron-right' ), $ultra_fast_svg ); ?>
+<nav class="fn-breadcrumbs" aria-label="<?php esc_attr_e( 'Breadcrumb', 'fast-news' ); ?>">
+	<ol class="fn-breadcrumb-list">
+		<?php foreach ( $fast_news_items as $fast_news_idx => $fast_news_item ) : ?>
+			<li class="fn-breadcrumb-item">
+				<?php if ( $fast_news_idx > 0 ) : ?>
+					<span class="fn-breadcrumb-sep" aria-hidden="true">
+						<?php echo wp_kses( fast_news_icon_svg( 'chevron-right' ), $fast_news_svg ); ?>
 					</span>
 				<?php endif; ?>
-				<?php if ( ! empty( $ultra_fast_item['current'] ) || empty( $ultra_fast_item['url'] ) ) : ?>
-					<span class="uf-breadcrumb-current" aria-current="page"><?php echo esc_html( $ultra_fast_item['label'] ); ?></span>
+				<?php if ( ! empty( $fast_news_item['current'] ) || empty( $fast_news_item['url'] ) ) : ?>
+					<span class="fn-breadcrumb-current" aria-current="page"><?php echo esc_html( $fast_news_item['label'] ); ?></span>
 				<?php else : ?>
-					<a href="<?php echo esc_url( $ultra_fast_item['url'] ); ?>"><?php echo esc_html( $ultra_fast_item['label'] ); ?></a>
+					<a href="<?php echo esc_url( $fast_news_item['url'] ); ?>"><?php echo esc_html( $fast_news_item['label'] ); ?></a>
 				<?php endif; ?>
 			</li>
 		<?php endforeach; ?>

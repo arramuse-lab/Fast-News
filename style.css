@@ -1,20 +1,20 @@
 /*
-Theme Name: Ultra Fast
-Theme URI: https://github.com/arramuse-lab/Ultra-Fast
-Author: Arramuse Lab
-Author URI: https://github.com/arramuse-lab
-Description: Ultra Fast is a lightweight, 100% WordPress.org-compliant classic editorial WordPress theme featuring a luminous White Liquid Glass default design, four 1-click CSS token presets (White Liquid Glass, Default White, Flat Box, Midnight Glass), WP Dashboard appearance controls, self-hosted variable WOFF2 typography, zero-CLS Core Web Vitals architecture, WCAG AA contrast, and full keyboard accessibility.
+Theme Name: Fast News
+Theme URI: https://www.digitaluna.co.id/fast-news/
+Author: Komara
+Author URI: https://www.digitaluna.co.id/
+Description: Fast News is a lightweight, classic editorial and news WordPress theme featuring a warm newsprint default aesthetic, Newsreader serif and IBM Plex typography, four 1-click Customizer presets, a featured articles slideshow, self-hosted fonts, WooCommerce compatibility, and keyboard accessibility.
 Requires at least: 6.4
-Tested up to: 6.7
+Tested up to: 7.1
 Requires PHP: 7.4
 Version: 1.0.0
 License: GNU General Public License v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Text Domain: ultra-fast
-Tags: blog, news, one-column, two-columns, left-sidebar, right-sidebar, grid-layout, block-patterns, block-styles, custom-background, custom-colors, custom-header, custom-logo, custom-menu, editor-style, featured-images, sticky-post, theme-options, threaded-comments, translation-ready
+Text Domain: fast-news
+Tags: blog, news, one-column, two-columns, left-sidebar, right-sidebar, block-patterns, block-styles, custom-background, custom-colors, custom-header, custom-logo, custom-menu, editor-style, featured-images, sticky-post, theme-options, threaded-comments, translation-ready
 */
 
 /*
  * Front-end styles live in assets/css/theme.css and are enqueued with version
- * cache-busting and dynamic CSS custom properties in inc/setup.php and inc/settings.php.
+ * cache-busting and dynamic CSS custom properties in inc/setup.php and inc/customizer.php.
  */

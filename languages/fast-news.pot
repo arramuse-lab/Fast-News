@@ -1,0 +1,600 @@
+# Copyright (C) 2026 Komara
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Fast News 1.0.0\n"
+"Report-Msgid-Bugs-To: https://www.digitaluna.co.id/fast-news/\n"
+"POT-Creation-Date: 2026-12-25 06:29+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: fast-news\n"
+
+#: template-parts/featured-slideshow.php:71
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: comments.php:22
+msgid "%1$s Comment on “%2$s”"
+msgid_plural "%1$s Comments on “%2$s”"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/setup.php:312
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/setup.php:218
+msgid "(Untitled)"
+msgstr ""
+
+#: inc/block-styles-patterns.php:71
+msgid "A focused summary panel styled with the active Fast News surface tokens."
+msgstr ""
+
+#: single.php:116
+msgid "About the Author"
+msgstr ""
+
+#: inc/customizer.php:503
+msgid "Accent Color"
+msgstr ""
+
+#: inc/customizer.php:504
+msgid "Accent Hover Color"
+msgstr ""
+
+#: inc/customizer.php:645
+msgid "Add optional newsroom contact channels and social URLs. Assigning a native Social Links Menu overrides direct profile URLs."
+msgstr ""
+
+#: inc/breadcrumbs.php:46
+msgid "Articles"
+msgstr ""
+
+#: search.php:69
+msgid "Back to Homepage"
+msgstr ""
+
+#: inc/customizer.php:477
+msgid "Backdrop Blur (px)"
+msgstr ""
+
+#: inc/customizer.php:506
+msgid "Body Text Ink"
+msgstr ""
+
+#: template-parts/breadcrumbs.php:22
+msgid "Breadcrumb"
+msgstr ""
+
+#: inc/block-styles-patterns.php:80
+msgid "Built for Long-Form Clarity"
+msgstr ""
+
+#: inc/customizer.php:41
+msgid "Business Navy"
+msgstr ""
+
+#: single.php:45
+msgid "By %s"
+msgstr ""
+
+#: inc/customizer.php:501
+msgid "Canvas Background"
+msgstr ""
+
+#: template-parts/featured-slideshow.php:125
+msgid "Choose a featured slide"
+msgstr ""
+
+#: inc/customizer.php:344
+msgid "Choosing a preset updates surface opacity, blur, radius, border mode, and color tokens automatically."
+msgstr ""
+
+#: inc/customizer.php:710
+msgid "Circular Orbs"
+msgstr ""
+
+#: comments.php:51
+msgid "Comments are closed."
+msgstr ""
+
+#: inc/customizer.php:332
+msgid "Configure design presets, sidebar placement, editorial colors, header/footer elements, and contact channels."
+msgstr ""
+
+#: footer.php:36
+msgid "Contact"
+msgstr ""
+
+#: sidebar.php:104
+msgid "Contact & Follow"
+msgstr ""
+
+#: inc/customizer.php:644
+msgid "Contact & Social Links"
+msgstr ""
+
+#: inc/customizer.php:672
+msgid "Contact Button Label"
+msgstr ""
+
+#: inc/customizer.php:668
+msgid "Contact Email"
+msgstr ""
+
+#: inc/customizer.php:673
+msgid "Contact Page URL (or #anchor)"
+msgstr ""
+
+#: inc/setup.php:672
+msgid "Contact Us"
+msgstr ""
+
+#: inc/customizer.php:435
+msgid "Corner Radius (px)"
+msgstr ""
+
+#: inc/customizer.php:42
+msgid "Crisp pure-white canvas with refined deep-navy accents for business and policy reporting."
+msgstr ""
+
+#: inc/customizer.php:77
+msgid "Dark Charcoal"
+msgstr ""
+
+#: inc/customizer.php:365
+msgid "Design Preset"
+msgstr ""
+
+#: inc/customizer.php:343
+msgid "Design Presets & Layout"
+msgstr ""
+
+#: inc/customizer.php:547
+msgid "Display \"More Stories\" section above the footer on single posts"
+msgstr ""
+
+#: inc/customizer.php:544
+msgid "Display Featured Articles slideshow on the homepage"
+msgstr ""
+
+#: inc/customizer.php:546
+msgid "Display author biography card below single articles"
+msgstr ""
+
+#: inc/customizer.php:545
+msgid "Display breadcrumb navigation on interior pages"
+msgstr ""
+
+#: inc/customizer.php:494
+msgid "Editorial Color Tokens"
+msgstr ""
+
+#: inc/block-styles-patterns.php:84
+msgid "Editorial Desk"
+msgstr ""
+
+#: inc/customizer.php:537
+msgid "Editorial Elements & Footer"
+msgstr ""
+
+#: inc/block-styles-patterns.php:70
+msgid "Editorial Key Takeaway"
+msgstr ""
+
+#: inc/customizer.php:23
+msgid "Editorial Newsprint (Default)"
+msgstr ""
+
+#: inc/customizer.php:403
+msgid "Enable Non-Border surface mode"
+msgstr ""
+
+#: inc/customizer.php:419
+msgid "Enable ambient radial light wash (for Glass preset)"
+msgstr ""
+
+#: inc/customizer.php:721
+msgid "Facebook URL"
+msgstr ""
+
+#: inc/customizer.php:631
+msgid "Fallback Author Avatar"
+msgstr ""
+
+#: inc/block-styles-patterns.php:52
+msgid "Fast News Editorial"
+msgstr ""
+
+#: inc/block-styles-patterns.php:22
+msgid "Fast News Editorial Panel"
+msgstr ""
+
+#: inc/block-styles-patterns.php:30
+msgid "Fast News Editorial Quote"
+msgstr ""
+
+#: inc/customizer.php:331
+msgid "Fast News Options"
+msgstr ""
+
+#: inc/block-styles-patterns.php:38
+msgid "Fast News Subtle Outline"
+msgstr ""
+
+#: template-parts/featured-slideshow.php:82 template-parts/post-card.php:47
+msgid "Featured"
+msgstr ""
+
+#: template-parts/featured-slideshow.php:42
+msgid "Featured Articles"
+msgstr ""
+
+#: footer.php:43
+msgid "Follow Us"
+msgstr ""
+
+#: inc/setup.php:86 footer.php:48
+msgid "Footer Navigation"
+msgstr ""
+
+#: inc/customizer.php:613
+msgid "Footer Publication Note"
+msgstr ""
+
+#: inc/customizer.php:724
+msgid "GitHub URL"
+msgstr ""
+
+#: inc/block-styles-patterns.php:84
+msgid "Good editorial design steps aside so the reporting and photography carry the page."
+msgstr ""
+
+#: inc/customizer.php:580
+msgid "Header Action Button Label"
+msgstr ""
+
+#: inc/customizer.php:597
+msgid "Header Action Button URL (or #anchor)"
+msgstr ""
+
+#: inc/customizer.php:505
+msgid "Heading Ink"
+msgstr ""
+
+#: inc/setup.php:682 inc/breadcrumbs.php:37
+msgid "Home"
+msgstr ""
+
+#: inc/customizer.php:711
+msgid "Icon + Label Pills"
+msgstr ""
+
+#: inc/customizer.php:717
+msgid "Instagram URL"
+msgstr ""
+
+#: inc/block-styles-patterns.php:63
+msgid "Key Editorial Takeaway"
+msgstr ""
+
+#: index.php:25 index.php:42
+msgid "Latest Articles"
+msgstr ""
+
+#: sidebar.php:39
+msgid "Latest News"
+msgstr ""
+
+#: inc/customizer.php:581
+msgid "Leave empty to hide the button."
+msgstr ""
+
+#: inc/customizer.php:387
+msgid "Left Sidebar"
+msgstr ""
+
+#: inc/customizer.php:722
+msgid "LinkedIn URL"
+msgstr ""
+
+#: template-parts/more-stories.php:37
+msgid "More Stories"
+msgstr ""
+
+#: inc/customizer.php:507
+msgid "Muted Metadata Ink"
+msgstr ""
+
+#: index.php:76
+msgid "New articles will appear here once published. Try searching the archive below."
+msgstr ""
+
+#: comments.php:45
+msgid "Newer comments"
+msgstr ""
+
+#: inc/customizer.php:671
+msgid "Newsroom Location / Address"
+msgstr ""
+
+#: search.php:59 archive.php:45 index.php:69
+msgid "Next"
+msgstr ""
+
+#: single.php:147
+msgid "Next Article"
+msgstr ""
+
+#: template-parts/featured-slideshow.php:150
+msgid "Next featured article"
+msgstr ""
+
+#: inc/customizer.php:388
+msgid "No Sidebar (Centered Single Column)"
+msgstr ""
+
+#: archive.php:51
+msgid "No articles in this archive"
+msgstr ""
+
+#: search.php:65
+msgid "No matching results found"
+msgstr ""
+
+#: index.php:75
+msgid "Nothing published yet"
+msgstr ""
+
+#: comments.php:44
+msgid "Older comments"
+msgstr ""
+
+#: index.php:34
+msgid "Page %d"
+msgstr ""
+
+#: 404.php:16
+msgid "Page Not Found"
+msgstr ""
+
+#: page.php:47
+msgid "Page sections"
+msgstr ""
+
+#: page.php:47 single.php:87
+msgid "Pages:"
+msgstr ""
+
+#: inc/block-styles-patterns.php:81
+msgid "Pair crisp editorial serif headlines with readable sans-serif body typography across desktop and mobile readers."
+msgstr ""
+
+#: inc/customizer.php:669
+msgid "Phone Number"
+msgstr ""
+
+#: single.php:87
+msgid "Post pages"
+msgstr ""
+
+#: search.php:58 archive.php:44 index.php:68
+msgid "Previous"
+msgstr ""
+
+#: single.php:146
+msgid "Previous Article"
+msgstr ""
+
+#: template-parts/featured-slideshow.php:142
+msgid "Previous featured article"
+msgstr ""
+
+#: inc/setup.php:84 header.php:55
+msgid "Primary Navigation"
+msgstr ""
+
+#: inc/setup.php:98
+msgid "Primary Sidebar"
+msgstr ""
+
+#: template-parts/post-card.php:80
+msgid "Read article"
+msgstr ""
+
+#: single.php:133
+msgid "Read more published articles by %s."
+msgstr ""
+
+#: template-parts/featured-slideshow.php:111
+msgid "Read story"
+msgstr ""
+
+#: 404.php:25
+msgid "Return to Homepage"
+msgstr ""
+
+#: inc/customizer.php:386
+msgid "Right Sidebar (Default)"
+msgstr ""
+
+#: inc/customizer.php:709
+msgid "Rounded Squares (Default)"
+msgstr ""
+
+#: searchform.php:33 sidebar.php:22
+msgid "Search"
+msgstr ""
+
+#: search.php:27
+msgid "Search Results for “%s”"
+msgstr ""
+
+#: searchform.php:20
+msgid "Search for:"
+msgstr ""
+
+#: inc/breadcrumbs.php:163
+msgid "Search: %s"
+msgstr ""
+
+#: searchform.php:26
+msgid "Search…"
+msgstr ""
+
+#: sidebar.php:84
+msgid "Sections"
+msgstr ""
+
+#: inc/customizer.php:661
+msgid "Show Contact & Follow card in the sidebar when configured"
+msgstr ""
+
+#: inc/customizer.php:548
+msgid "Show footer theme credit"
+msgstr ""
+
+#: template-parts/featured-slideshow.php:131
+msgid "Show slide %d"
+msgstr ""
+
+#: sidebar.php:17
+msgid "Sidebar"
+msgstr ""
+
+#: inc/customizer.php:382
+msgid "Sidebar Position"
+msgstr ""
+
+#: header.php:25
+msgid "Skip to content"
+msgstr ""
+
+#: inc/customizer.php:705
+msgid "Social Icon Style"
+msgstr ""
+
+#: inc/setup.php:564
+msgid "Social Links"
+msgstr ""
+
+#: inc/setup.php:85
+msgid "Social Links Menu"
+msgstr ""
+
+#: inc/block-styles-patterns.php:91
+msgid "Split Editorial Band"
+msgstr ""
+
+#: searchform.php:31
+msgid "Submit search"
+msgstr ""
+
+#: inc/block-styles-patterns.php:64
+msgid "Summarize core reporting findings, context notes, or reader action steps inside a structured editorial panel that adapts to your active preset."
+msgstr ""
+
+#: inc/customizer.php:502
+msgid "Surface / Card Background"
+msgstr ""
+
+#: inc/customizer.php:456
+msgid "Surface Opacity (%)"
+msgstr ""
+
+#: single.php:101
+msgid "Tagged:"
+msgstr ""
+
+#: inc/customizer.php:723
+msgid "Telegram URL"
+msgstr ""
+
+#: 404.php:18
+msgid "The page you requested could not be found. It may have moved, or the link may be out of date."
+msgstr ""
+
+#: inc/customizer.php:720
+msgid "TikTok URL"
+msgstr ""
+
+#: header.php:91
+msgid "Toggle navigation menu"
+msgstr ""
+
+#: header.php:80
+msgid "Toggle search"
+msgstr ""
+
+#: inc/customizer.php:60
+msgid "Translucent frosted white surfaces with radial light wash and soft specular depth."
+msgstr ""
+
+#: archive.php:52
+msgid "Try another topic or search for a keyword below."
+msgstr ""
+
+#: search.php:66
+msgid "Try refining your keywords or return to the homepage to explore recent articles."
+msgstr ""
+
+#: inc/block-styles-patterns.php:92
+msgid "Two-column feature statement paired with a styled editorial quote."
+msgstr ""
+
+#: template-parts/more-stories.php:39
+msgid "View all articles"
+msgstr ""
+
+#: inc/customizer.php:78
+msgid "Warm charcoal newsprint with ivory typography and high-contrast editorial crimson."
+msgstr ""
+
+#: inc/customizer.php:24
+msgid "Warm newsprint canvas, hairline rules, sharp 4px geometry, and editorial crimson accents."
+msgstr ""
+
+#: inc/setup.php:655
+msgid "WhatsApp"
+msgstr ""
+
+#: inc/customizer.php:670
+msgid "WhatsApp Number or URL"
+msgstr ""
+
+#: inc/customizer.php:59
+msgid "White Liquid Glass"
+msgstr ""
+
+#: inc/setup.php:100
+msgid "Widgets displayed in the left or right sidebar depending on Fast News Options in the Customizer."
+msgstr ""
+
+#: footer.php:81
+msgid "WordPress Theme by %s"
+msgstr ""
+
+#: inc/customizer.php:718
+msgid "X (Twitter) URL"
+msgstr ""
+
+#: inc/customizer.php:719
+msgid "YouTube URL"
+msgstr ""
+
+#: template-parts/featured-slideshow.php:41
+msgid "carousel"
+msgstr ""
+
+#: template-parts/featured-slideshow.php:70
+msgid "slide"
+msgstr ""
+
+#: footer.php:69
+msgid "© %1$s %2$s."
+msgstr ""
+

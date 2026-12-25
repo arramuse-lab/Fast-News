@@ -1,78 +1,69 @@
-=== Ultra Fast ===
-Contributors: arramuselab
-Tags: blog, news, one-column, two-columns, left-sidebar, right-sidebar, grid-layout, block-patterns, block-styles, custom-background, custom-colors, custom-header, custom-logo, custom-menu, editor-style, featured-images, sticky-post, theme-options, threaded-comments, translation-ready
+=== Fast News ===
+Contributors: arramuse
 Requires at least: 6.4
-Tested up to: 6.7
+Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Tags: blog, news, one-column, two-columns, left-sidebar, right-sidebar, block-patterns, block-styles, custom-background, custom-colors, custom-header, custom-logo, custom-menu, editor-style, featured-images, sticky-post, theme-options, threaded-comments, translation-ready
 
-Ultra Fast is a lightweight, 100% WordPress.org-compliant classic editorial theme featuring a White Liquid Glass default aesthetic, four 1-click presets, self-hosted variable WOFF2 fonts, and 0.000 CLS architecture.
+Fast News is a lightweight classic news WordPress theme with warm newsprint typography, four Customizer presets, and keyboard accessibility.
 
 == Description ==
 
-Ultra Fast is a strictly presentational, speed-engineered classic WordPress theme built for modern publications, engineering blogs, and content-first websites that demand crisp typography, instant loading, and full WordPress.org Theme Directory compliance.
+Fast News is a lightweight, classic editorial and news WordPress theme designed for publications, newsrooms, and content-first websites. Built around a warm newsprint default aesthetic (`#f9f8f5` canvas, hairline rules, `Newsreader` serif headlines, `IBM Plex Sans` body copy, and `IBM Plex Mono` section kickers), it keeps templates fast and readable without third-party font requests or unnecessary bloat.
 
-### About Ultra Fast
+Key features:
 
-Designed around a luminous **White Liquid Glass** foundation (`#ffffff` pure white canvas with frosted translucent glass surfaces and soft radial light refraction), Ultra Fast eliminates unnecessary framework weight, third-party font stalls, and plugin-territory lock-in.
+* **Four 1-Click Customizer Presets (`Appearance > Customize > Fast News Options`):** Switch between **Editorial Newsprint** *(default warm newsprint with crimson accents)*, **Business Navy** *(crisp white with deep navy accents)*, **White Liquid Glass** *(optional frosted glass surfaces)*, and **Dark Charcoal** *(warm charcoal dark mode with ivory typography)*.
+* **Native WordPress Customizer Controls:** Configure sidebar placement (`Right`, `Left`, or `No Sidebar`), corner radius, surface opacity, backdrop blur, seven WCAG AA color tokens, editorial display toggles, optional footer theme credit visibility, and optional newsroom contact/social channels with real-time preview.
+* **Featured Articles Slideshow:** Keyboard-accessible horizontal slideshow for sticky and featured posts with arrow keys, touch swipe, hover/focus pause, inert off-screen slides, and `prefers-reduced-motion` support.
+* **Self-Hosted Editorial Typography:** Locally bundled `Newsreader`, `IBM Plex Sans`, and `IBM Plex Mono` WOFF2 fonts with zero external CDN requests.
+* **Accessibility & Responsive Design:** Visible skip-to-content link (with WP Admin Bar offset), focus-trapped mobile menu and search popover, keyboard-navigable multi-level dropdowns, underlined content links, and long-title overflow protection down to 320px viewports.
+* **Block Editor & WooCommerce Ready:** Supports `wp-block-styles`, `editor-style`, custom block styles, editorial block patterns, and clean WooCommerce content wrappers.
 
-Key Features:
-
-* **White Liquid Glass Default + 4 1-Click Presets:** Choose **White Liquid Glass** *(default crystal-clear translucent white glass, 22% opacity, 24px blur, 12px radius, Non-Border)*, **Default White** *(crisp classic editorial)*, **Flat Box** *(0px sharp archival geometry)*, or **Midnight Glass** *(smoked dark obsidian glass)*.
-* **WordPress Dashboard Controls (`Appearance -> Ultra Fast Settings`):** Customize presets, sidebar layout (`Right`, `Left`, or `No Sidebar`), Non-Border card mode, corner radius (`0-24px`), surface opacity (`5-100%`), backdrop blur (`0-32px`), ambient radial lighting, and 7 WCAG AA color tokens.
-* **Core Web Vitals Architecture (`0.000 CLS`):** Explicit image dimensions and aspect ratios, locally bundled `Manrope` and `Inter` variable `.woff2` fonts preloaded at priority 1, above-the-fold LCP featured image preload (`fetchpriority="high"`), and ~2 KB deferred zero-jQuery front-end JavaScript.
-* **WCAG AA Accessibility:** Skip-to-content target, `:focus-within` 3-level desktop dropdown menus, keyboard focus-trapped mobile drawer, `Escape` focus restoration, and verified `>= 4.5:1` contrast across default light and dark themes.
-* **Semantic HTML5 & Block Editor Parity:** Pure semantic PHP templates with zero `wp-block-*` template bloat while maintaining full Block Editor styling parity (`wp-block-styles`, `add_editor_style`, custom block styles, and block patterns).
-* **Contact & Social Media Options (`Appearance -> Ultra Fast Settings`):** Optional Contact Email, Phone, WhatsApp, Location/Address, Contact Page button, frosted Sidebar Contact & Follow card, 3-column Footer, and 14 local GPLv2+ SVG social/contact icons (Instagram, X, YouTube, TikTok, Facebook, LinkedIn, Telegram, WhatsApp, Threads, GitHub, Pinterest, Mail, Phone, RSS) in Orb, Rounded Square, or Pill styles — seamlessly synced with native WordPress **Social Links Menu**.
-* **Native WordPress Menus:** Primary navigation, Social Links Menu (automatic SVG icon detection from URL host), and Footer navigation.
-* **Optional Companion Plugin Ready:** Keeps all plugin-territory SEO and trimming features cleanly separated for seamless switching and full compatibility with Yoast SEO, Rank Math, All in One SEO, SEOPress, The SEO Framework, or the optional standalone **Ultra Fast Companion** plugin.
+AI assistance disclosure: The draft was reviewed and edited by a human before submission.
 
 == Installation ==
 
-1. In your WordPress admin panel, go to **Appearance > Themes** and click **Add New**.
-2. Click **Upload Theme**, choose `ultra-fast.zip`, and click **Install Now**.
-3. Click **Activate** to enable Ultra Fast.
-4. Visit **Appearance > Ultra Fast Settings** to adjust presets, sidebar placement, or glass tokens.
-5. Assign menus under **Appearance > Menus** for **Primary Navigation**, **Social Links Menu**, and **Footer Navigation**.
+1. In your admin panel, go to Appearance > Themes and click the Add New button.
+2. Click Upload Theme and Choose File, then select `fast-news.zip`. Click Install Now.
+3. Click Activate to use Fast News right away.
+4. Go to Appearance > Customize > Fast News Options to choose a preset, adjust sidebar layout, or customize colors and editorial elements.
+5. Assign menus under Appearance > Menus for Primary Navigation, Social Links Menu, and Footer Navigation.
 
 == Frequently Asked Questions ==
 
-= Does Ultra Fast load external Google Fonts or third-party scripts? =
+= Does Fast News load external Google Fonts or third-party scripts? =
 
-No. Both `Manrope` and `Inter` variable `.woff2` font files and all inline SVG icons are bundled directly inside the theme. Ultra Fast makes zero external network requests.
+No. All bundled WOFF2 font files (`Newsreader`, `IBM Plex Sans`, and `IBM Plex Mono`) and inline SVG icons are hosted locally inside the theme with zero external network requests.
 
 = How do I add social profile icons? =
 
-Go to **Appearance > Menus**, create a menu containing Custom Links to your social profiles (GitHub, X/Twitter, LinkedIn, YouTube, Instagram, Facebook, Pinterest, or any website), and assign it to the **Social Links Menu** location. Icons are detected automatically from each URL host.
+Go to Appearance > Menus, create a menu with Custom Links to your social profiles, and assign it to the Social Links Menu location. Icons are detected automatically from each URL host. You can also enter direct profile URLs under Appearance > Customize > Fast News Options > Contact & Social Links.
 
-= Does Ultra Fast include SEO meta tags or Schema.org JSON-LD? =
+= Can I hide the footer theme credit? =
 
-Following WordPress.org Theme Directory guidelines, Ultra Fast stays strictly presentational and does not lock SEO metadata into the theme. Pair it with Yoast SEO, Rank Math, All in One SEO, SEOPress, The SEO Framework, or the optional standalone **Ultra Fast Companion** plugin.
+Yes. Go to Appearance > Customize > Fast News Options > Editorial Elements & Footer and uncheck "Show footer theme credit".
 
-= Can I use Ultra Fast with WooCommerce? =
+= Can I use Fast News with WooCommerce? =
 
-Yes. Ultra Fast declares native WooCommerce support and inherits your selected preset tokens automatically.
+Yes. Fast News declares WooCommerce support and wraps shop and product pages inside its responsive layout automatically.
 
 == Privacy ==
 
-Ultra Fast does not collect, store, transmit, or share any personal visitor data. It includes zero analytics, zero telemetry, zero remote font requests, and zero third-party tracking scripts. All fonts and SVG graphics are hosted locally within the theme package.
+Fast News does not collect, store, or transmit personal visitor data. It includes zero analytics, zero telemetry, zero remote font requests, and zero third-party tracking scripts.
 
 == Changelog ==
 
 = 1.0.0 =
-* Initial release of Ultra Fast with White Liquid Glass as the default preset (`#ffffff` luminous white canvas, 62% frosted glass, 20px backdrop blur, 8px radius, ocean-blue `#0369a1` WCAG AA accent).
-* Added 4 built-in 1-click presets: White Liquid Glass, Default White, Flat Box, and Midnight Glass.
-* Added Appearance -> Ultra Fast Settings page with real-time preset switcher, layout controls, live sliders, and 7 WCAG AA color pickers.
-* Added locally hosted Manrope and Inter variable WOFF2 fonts with priority preload and zero-CLS aspect-ratio media templates.
-* Added 3-level keyboard-accessible dropdowns, focus-trapped mobile drawer, search popover with declarative WebMCP attributes, native Social Links Menu, custom block styles, and block patterns.
-* Verified 0 REQUIRED, 0 WARNING, 0 RECOMMENDED in official WordPress/theme-check and generated GNU gettext `languages/ultra-fast.pot`.
+* Initial release of Fast News with Warm Newsprint editorial design as default, four 1-click Customizer presets, self-hosted Newsreader and IBM Plex WOFF2 fonts, Featured Articles slideshow, full keyboard focus-trap accessibility, WooCommerce layout wrappers, and native WordPress Customizer controls.
 
-== Copyright ==
+== Copyright & License ==
 
-Ultra Fast WordPress Theme, Copyright 2026 Arramuse Lab.
-Ultra Fast is distributed under the terms of the GNU General Public License v2 or later.
+Fast News WordPress Theme, Copyright 2026 Komara
+Fast News is distributed under the terms of the GNU General Public License v2 or later.
 
 This program is free software: you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -86,32 +77,9 @@ GNU General Public License for more details.
 
 == Resources ==
 
-* **Inter Variable Font** (`assets/fonts/inter-variable-latin.woff2`)
-  Copyright 2020 The Inter Project Authors (Rasmus Andersson).
-  License: SIL Open Font License 1.1 (https://scripts.sil.org/OFL)
-  Source: https://github.com/rsms/inter (packaged via https://github.com/fontsource/font-files)
-
-* **Manrope Variable Font** (`assets/fonts/manrope-variable-latin.woff2`)
-  Copyright 2018-2020 Mikhail Sharanda.
-  License: SIL Open Font License 1.1 (https://scripts.sil.org/OFL)
-  Source: https://github.com/sharanda/manrope (packaged via https://github.com/fontsource/font-files)
-
-* **Default Author Avatar SVG** (`assets/images/default-avatar.svg`)
-  Copyright 2026 Arramuse Lab.
-  License: GNU General Public License v2 or later (https://www.gnu.org/licenses/gpl-2.0.html)
-  Original geometric vector artwork created specifically for Ultra Fast.
-
-* **Inline UI & Social SVG Icons** (`inc/setup.php`)
-  Copyright 2026 Arramuse Lab.
-  License: GNU General Public License v2 or later (https://www.gnu.org/licenses/gpl-2.0.html)
-  Original minimal stroke/path icons created specifically for Ultra Fast.
-
-* **Flash News Sample Logo SVG** (`assets/images/flash-news-logo.svg`)
-  Copyright 2026 Arramuse Lab.
-  License: GNU General Public License v2 or later (https://www.gnu.org/licenses/gpl-2.0.html)
-  Original geometric lightning emblem created specifically for Ultra Fast.
-
-* **Theme Screenshot** (`screenshot.png`)
-  Copyright 2026 Arramuse Lab.
-  License: GNU General Public License v2 or later (https://www.gnu.org/licenses/gpl-2.0.html)
-  Original 1200 x 900 px UI render captured directly from Ultra Fast White Liquid Glass templates using original geometric artwork.
+* Newsreader font (`assets/fonts/newsreader-variable-latin.woff2`, license text in `assets/fonts/newsreader-OFL.txt`): Copyright 2020 The Newsreader Project Authors, SIL Open Font License 1.1, https://github.com/productiontype/Newsreader
+* IBM Plex Sans font (`assets/fonts/ibm-plex-sans-variable-latin.woff2`, license text in `assets/fonts/ibm-plex-sans-OFL.txt`): Copyright 2017 IBM Corp., SIL Open Font License 1.1, https://github.com/IBM/plex
+* IBM Plex Mono font (`assets/fonts/ibm-plex-mono-500-latin.woff2`, `assets/fonts/ibm-plex-mono-600-latin.woff2`, license text in `assets/fonts/ibm-plex-mono-OFL.txt`): Copyright 2017 IBM Corp., SIL Open Font License 1.1, https://github.com/IBM/plex
+* Default author avatar (`assets/images/default-avatar.svg`): Copyright 2026 Komara, original vector work bundled with the theme, GNU General Public License v2 or later.
+* Inline UI and social SVG icons (`inc/setup.php`): Copyright 2026 Komara, original stroke icons bundled with the theme, GNU General Public License v2 or later.
+* Theme screenshot (`screenshot.png`): Copyright 2026 Komara, original 1200x900 px capture of Fast News templates, GNU General Public License v2 or later.

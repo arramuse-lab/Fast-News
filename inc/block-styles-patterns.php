@@ -1,19 +1,16 @@
 <?php
 /**
- * Custom Block Editor styles and prefixed block patterns.
+ * Custom Block Editor styles and prefixed editorial block patterns.
  *
- * Keeps classic PHP templates 100% free of wp-block-* bloat while giving
- * Block Editor users full stylistic parity and zero Theme Check notices.
- *
- * @package Ultra Fast
+ * @package Fast_News
  */
 
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Register custom block styles mirrored in assets/css/theme.css and editor-style.css.
+ * Register custom block styles mirrored in assets/css/theme.css and assets/css/editor-style.css.
  */
-function ultra_fast_register_block_styles() {
+function fast_news_register_block_styles() {
 	if ( ! function_exists( 'register_block_style' ) ) {
 		return;
 	}
@@ -21,38 +18,38 @@ function ultra_fast_register_block_styles() {
 	register_block_style(
 		'core/group',
 		array(
-			'name'  => 'ultra-fast-liquid-glass',
-			'label' => __( 'Ultra Fast Liquid Glass', 'ultra-fast' ),
+			'name'  => 'fast-news-editorial-panel',
+			'label' => __( 'Fast News Editorial Panel', 'fast-news' ),
 		)
 	);
 
 	register_block_style(
 		'core/quote',
 		array(
-			'name'  => 'ultra-fast-glass-quote',
-			'label' => __( 'Ultra Fast Editorial Quote', 'ultra-fast' ),
+			'name'  => 'fast-news-editorial-quote',
+			'label' => __( 'Fast News Editorial Quote', 'fast-news' ),
 		)
 	);
 
 	register_block_style(
 		'core/button',
 		array(
-			'name'  => 'ultra-fast-editorial-outline',
-			'label' => __( 'Ultra Fast Subtle Outline', 'ultra-fast' ),
+			'name'  => 'fast-news-editorial-outline',
+			'label' => __( 'Fast News Subtle Outline', 'fast-news' ),
 		)
 	);
 }
-add_action( 'init', 'ultra_fast_register_block_styles' );
+add_action( 'init', 'fast_news_register_block_styles' );
 
 /**
  * Register theme block pattern category and prefixed editorial patterns.
  */
-function ultra_fast_register_block_patterns() {
+function fast_news_register_block_patterns() {
 	if ( function_exists( 'register_block_pattern_category' ) ) {
 		register_block_pattern_category(
-			'ultra-fast',
+			'fast-news',
 			array(
-				'label' => __( 'Ultra Fast Editorial', 'ultra-fast' ),
+				'label' => __( 'Fast News Editorial', 'fast-news' ),
 			)
 		);
 	}
@@ -61,18 +58,18 @@ function ultra_fast_register_block_patterns() {
 		return;
 	}
 
-	$callout_content = '<!-- wp:group {"className":"is-style-ultra-fast-liquid-glass","layout":{"type":"constrained"}} -->'
-		. '<div class="wp-block-group is-style-ultra-fast-liquid-glass">'
-		. '<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">' . esc_html__( 'Key Editorial Takeaway', 'ultra-fast' ) . '</h3><!-- /wp:heading -->'
-		. '<!-- wp:paragraph --><p>' . esc_html__( 'Highlight concise insights, architectural notes, or reader action steps inside a translucent surface that adapts automatically to every Ultra Fast preset.', 'ultra-fast' ) . '</p><!-- /wp:paragraph -->'
+	$callout_content = '<!-- wp:group {"className":"is-style-fast-news-editorial-panel","layout":{"type":"constrained"}} -->'
+		. '<div class="wp-block-group is-style-fast-news-editorial-panel">'
+		. '<!-- wp:heading {"level":3} --><h3 class="wp-block-heading">' . esc_html__( 'Key Editorial Takeaway', 'fast-news' ) . '</h3><!-- /wp:heading -->'
+		. '<!-- wp:paragraph --><p>' . esc_html__( 'Summarize core reporting findings, context notes, or reader action steps inside a structured editorial panel that adapts to your active preset.', 'fast-news' ) . '</p><!-- /wp:paragraph -->'
 		. '</div><!-- /wp:group -->';
 
 	register_block_pattern(
-		'ultra-fast/editorial-callout',
+		'fast-news/editorial-callout',
 		array(
-			'title'       => __( 'Editorial Glass Callout', 'ultra-fast' ),
-			'description' => __( 'A focused summary panel styled with the active Ultra Fast surface tokens.', 'ultra-fast' ),
-			'categories'  => array( 'ultra-fast' ),
+			'title'       => __( 'Editorial Key Takeaway', 'fast-news' ),
+			'description' => __( 'A focused summary panel styled with the active Fast News surface tokens.', 'fast-news' ),
+			'categories'  => array( 'fast-news' ),
 			'content'     => $callout_content,
 		)
 	);
@@ -80,22 +77,22 @@ function ultra_fast_register_block_patterns() {
 	$split_content = '<!-- wp:columns -->'
 		. '<div class="wp-block-columns">'
 		. '<!-- wp:column --><div class="wp-block-column">'
-		. '<!-- wp:heading {"level":2} --><h2 class="wp-block-heading">' . esc_html__( 'Built for Long-Form Clarity', 'ultra-fast' ) . '</h2><!-- /wp:heading -->'
-		. '<!-- wp:paragraph --><p>' . esc_html__( 'Pair generous typographic spacing with self-hosted variable fonts and zero layout shift across desktop and mobile readers.', 'ultra-fast' ) . '</p><!-- /wp:paragraph -->'
+		. '<!-- wp:heading {"level":2} --><h2 class="wp-block-heading">' . esc_html__( 'Built for Long-Form Clarity', 'fast-news' ) . '</h2><!-- /wp:heading -->'
+		. '<!-- wp:paragraph --><p>' . esc_html__( 'Pair crisp editorial serif headlines with readable sans-serif body typography across desktop and mobile readers.', 'fast-news' ) . '</p><!-- /wp:paragraph -->'
 		. '</div><!-- /wp:column -->'
 		. '<!-- wp:column --><div class="wp-block-column">'
-		. '<!-- wp:quote {"className":"is-style-ultra-fast-glass-quote"} --><blockquote class="wp-block-quote is-style-ultra-fast-glass-quote"><p>' . esc_html__( 'Good editorial systems step aside so the writing and photography carry the page.', 'ultra-fast' ) . '</p><cite>' . esc_html__( 'Ultra Fast Design Notes', 'ultra-fast' ) . '</cite></blockquote><!-- /wp:quote -->'
+		. '<!-- wp:quote {"className":"is-style-fast-news-editorial-quote"} --><blockquote class="wp-block-quote is-style-fast-news-editorial-quote"><p>' . esc_html__( 'Good editorial design steps aside so the reporting and photography carry the page.', 'fast-news' ) . '</p><cite>' . esc_html__( 'Editorial Desk', 'fast-news' ) . '</cite></blockquote><!-- /wp:quote -->'
 		. '</div><!-- /wp:column -->'
 		. '</div><!-- /wp:columns -->';
 
 	register_block_pattern(
-		'ultra-fast/split-feature-band',
+		'fast-news/split-feature-band',
 		array(
-			'title'       => __( 'Split Editorial Band', 'ultra-fast' ),
-			'description' => __( 'Two-column feature statement paired with a styled editorial quote.', 'ultra-fast' ),
-			'categories'  => array( 'ultra-fast' ),
+			'title'       => __( 'Split Editorial Band', 'fast-news' ),
+			'description' => __( 'Two-column feature statement paired with a styled editorial quote.', 'fast-news' ),
+			'categories'  => array( 'fast-news' ),
 			'content'     => $split_content,
 		)
 	);
 }
-add_action( 'init', 'ultra_fast_register_block_patterns' );
+add_action( 'init', 'fast_news_register_block_patterns' );

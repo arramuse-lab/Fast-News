@@ -1,8 +1,8 @@
 <?php
 /**
- * Core theme supports, image sizes, navigation menus, asset loading, and presentational helpers.
+ * Core theme supports, image sizes, navigation menus, asset loading, WooCommerce wrappers, and presentational helpers.
  *
- * @package Ultra Fast
+ * @package Fast_News
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -10,16 +10,16 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Set content width early so embeds and core galleries size properly.
  */
-function ultra_fast_content_width() {
-	$GLOBALS['content_width'] = apply_filters( 'ultra_fast_content_width', 820 );
+function fast_news_content_width() {
+	$GLOBALS['content_width'] = apply_filters( 'fast_news_content_width', 820 );
 }
-add_action( 'after_setup_theme', 'ultra_fast_content_width', 0 );
+add_action( 'after_setup_theme', 'fast_news_content_width', 0 );
 
 /**
  * Register WordPress theme supports, image sizes, and navigation menus.
  */
-function ultra_fast_theme_setup() {
-	load_theme_textdomain( 'ultra-fast', get_template_directory() . '/languages' );
+function fast_news_theme_setup() {
+	load_theme_textdomain( 'fast-news', get_template_directory() . '/languages' );
 
 	add_theme_support( 'automatic-feed-links' );
 	add_theme_support( 'title-tag' );
@@ -67,64 +67,64 @@ function ultra_fast_theme_setup() {
 	add_theme_support(
 		'custom-background',
 		array(
-			'default-color' => 'ffffff',
+			'default-color' => 'f9f8f5',
 		)
 	);
 
 	add_editor_style( 'assets/css/editor-style.css' );
 
 	set_post_thumbnail_size( 800, 600, true );
-	add_image_size( 'ultra-fast-card', 640, 480, true );
-	add_image_size( 'ultra-fast-hero', 1200, 675, true );
-	add_image_size( 'ultra-fast-story', 540, 640, true );
-	add_image_size( 'ultra-fast-thumb', 160, 160, true );
+	add_image_size( 'fast-news-card', 640, 480, true );
+	add_image_size( 'fast-news-hero', 1200, 675, true );
+	add_image_size( 'fast-news-story', 540, 640, true );
+	add_image_size( 'fast-news-thumb', 160, 160, true );
 
 	register_nav_menus(
 		array(
-			'primary' => __( 'Primary Navigation', 'ultra-fast' ),
-			'social'  => __( 'Social Links Menu', 'ultra-fast' ),
-			'footer'  => __( 'Footer Navigation', 'ultra-fast' ),
+			'primary' => __( 'Primary Navigation', 'fast-news' ),
+			'social'  => __( 'Social Links Menu', 'fast-news' ),
+			'footer'  => __( 'Footer Navigation', 'fast-news' ),
 		)
 	);
 }
-add_action( 'after_setup_theme', 'ultra_fast_theme_setup' );
+add_action( 'after_setup_theme', 'fast_news_theme_setup' );
 
 /**
  * Register primary sidebar widget area.
  */
-function ultra_fast_widgets_init() {
+function fast_news_widgets_init() {
 	register_sidebar(
 		array(
-			'name'          => __( 'Primary Sidebar', 'ultra-fast' ),
+			'name'          => __( 'Primary Sidebar', 'fast-news' ),
 			'id'            => 'sidebar-1',
-			'description'   => __( 'Widgets displayed in the left or right sidebar depending on Ultra Fast Settings.', 'ultra-fast' ),
-			'before_widget' => '<section id="%1$s" class="uf-widget uf-surface %2$s">',
+			'description'   => __( 'Widgets displayed in the left or right sidebar depending on Fast News Options in the Customizer.', 'fast-news' ),
+			'before_widget' => '<section id="%1$s" class="fn-widget fn-surface %2$s">',
 			'after_widget'  => '</section>',
-			'before_title'  => '<h2 class="uf-widget-title">',
+			'before_title'  => '<h2 class="fn-widget-title">',
 			'after_title'   => '</h2>',
 		)
 	);
 }
-add_action( 'widgets_init', 'ultra_fast_widgets_init' );
+add_action( 'widgets_init', 'fast_news_widgets_init' );
 
 /**
  * Enqueue front-end styles and deferred zero-jQuery vanilla JavaScript.
  */
-function ultra_fast_enqueue_assets() {
+function fast_news_enqueue_assets() {
 	wp_enqueue_style(
-		'ultra-fast-theme',
+		'fast-news-theme',
 		get_template_directory_uri() . '/assets/css/theme.css',
 		array(),
-		ULTRA_FAST_VERSION
+		FAST_NEWS_VERSION
 	);
 
-	wp_add_inline_style( 'ultra-fast-theme', ultra_fast_build_dynamic_css() );
+	wp_add_inline_style( 'fast-news-theme', fast_news_build_dynamic_css() );
 
 	wp_enqueue_script(
-		'ultra-fast-main',
+		'fast-news-main',
 		get_template_directory_uri() . '/assets/js/main.js',
 		array(),
-		ULTRA_FAST_VERSION,
+		FAST_NEWS_VERSION,
 		array(
 			'in_footer' => true,
 			'strategy'  => 'defer',
@@ -135,63 +135,181 @@ function ultra_fast_enqueue_assets() {
 		wp_enqueue_script( 'comment-reply' );
 	}
 }
-add_action( 'wp_enqueue_scripts', 'ultra_fast_enqueue_assets' );
+add_action( 'wp_enqueue_scripts', 'fast_news_enqueue_assets' );
 
 /**
- * Append layout, preset, border, and ambient mode classes to <body>.
+ * Wire WooCommerce content wrappers to Fast News editorial grid when WooCommerce is active.
+ */
+function fast_news_setup_woocommerce_wrappers() {
+	if ( ! class_exists( 'WooCommerce' ) ) {
+		return;
+	}
+
+	remove_action( 'woocommerce_before_main_content', 'woocommerce_output_content_wrapper', 10 );
+	remove_action( 'woocommerce_after_main_content', 'woocommerce_output_content_wrapper_end', 10 );
+	remove_action( 'woocommerce_sidebar', 'woocommerce_get_sidebar', 10 );
+
+	add_action( 'woocommerce_before_main_content', 'fast_news_wc_wrapper_start', 10 );
+	add_action( 'woocommerce_after_main_content', 'fast_news_wc_wrapper_end', 10 );
+}
+add_action( 'after_setup_theme', 'fast_news_setup_woocommerce_wrappers', 20 );
+
+/**
+ * Output opening wrapper for WooCommerce templates.
+ */
+function fast_news_wc_wrapper_start() {
+	echo '<div class="fn-container fn-layout"><main id="fn-main" class="fn-main fn-wc-main fn-surface" role="main" tabindex="-1">';
+}
+
+/**
+ * Output closing wrapper and sidebar for WooCommerce templates.
+ */
+function fast_news_wc_wrapper_end() {
+	echo '</main>';
+	get_sidebar();
+	echo '</div>';
+}
+
+/**
+ * Append layout, preset, glass, border, and ambient mode classes to <body>.
  *
  * @param array<int, string> $classes Existing body classes.
  * @return array<int, string>
  */
-function ultra_fast_body_classes( $classes ) {
-	$opts = ultra_fast_get_options();
+function fast_news_body_classes( $classes ) {
+	$opts     = fast_news_get_options();
+	$is_glass = ( 'liquid-glass' === $opts['preset'] || (int) $opts['glass_blur'] > 0 || (int) $opts['glass_opacity'] < 100 );
 
-	$classes[] = 'uf-preset-' . sanitize_html_class( $opts['preset'] );
-	$classes[] = 'uf-sidebar-' . sanitize_html_class( $opts['sidebar_position'] );
+	$classes[] = 'fn-preset-' . sanitize_html_class( $opts['preset'] );
+	$classes[] = 'fn-sidebar-' . sanitize_html_class( $opts['sidebar_position'] );
 
+	if ( $is_glass ) {
+		$classes[] = 'fn-glass-mode';
+	}
 	if ( ! empty( $opts['borderless'] ) ) {
-		$classes[] = 'uf-borderless';
+		$classes[] = 'fn-borderless';
 	}
-	if ( ! empty( $opts['ambient_glow'] ) ) {
-		$classes[] = 'uf-ambient-on';
+	if ( ! empty( $opts['ambient_glow'] ) && ! get_background_image() ) {
+		$classes[] = 'fn-ambient-on';
 	}
-	if ( ultra_fast_is_dark_canvas( $opts ) ) {
-		$classes[] = 'uf-dark';
+	if ( fast_news_is_dark_canvas( $opts ) ) {
+		$classes[] = 'fn-dark';
+	}
+	if ( get_background_image() ) {
+		$classes[] = 'fn-has-bg-image';
 	}
 
 	return $classes;
 }
-add_filter( 'body_class', 'ultra_fast_body_classes' );
+add_filter( 'body_class', 'fast_news_body_classes' );
 
 /**
- * Return post title with accessible "(Untitled)" fallback for untitled posts.
+ * Return post title HTML with accessible "(Untitled)" fallback for untitled posts.
+ *
+ * Output with wp_kses_post() so typographic entities from wptexturize() are never double-escaped.
  *
  * @param int $post_id Optional post ID. Defaults to current post.
  * @return string
  */
-function ultra_fast_get_post_title( $post_id = 0 ) {
+function fast_news_get_post_title( $post_id = 0 ) {
 	$title = get_the_title( $post_id );
 	$clean = trim( wp_strip_all_tags( (string) $title ) );
 	if ( '' === $clean ) {
-		return __( '(Untitled)', 'ultra-fast' );
+		return __( '(Untitled)', 'fast-news' );
 	}
-	return $title;
+	return (string) $title;
 }
 
 /**
- * Estimate reading time in minutes for a post.
+ * Return a plain-text decoded post title suitable for esc_html() contexts (breadcrumbs, comments).
+ *
+ * @param int $post_id Optional post ID. Defaults to current post.
+ * @return string
+ */
+function fast_news_get_plain_post_title( $post_id = 0 ) {
+	return html_entity_decode( wp_strip_all_tags( fast_news_get_post_title( $post_id ) ), ENT_QUOTES, 'UTF-8' );
+}
+
+/**
+ * Return the ordered post IDs displayed in the homepage Featured Articles slideshow.
+ *
+ * Cached per request so both inc/performance.php (LCP preload) and
+ * template-parts/featured-slideshow.php resolve the exact same first slide.
+ *
+ * @return array<int, int>
+ */
+function fast_news_get_featured_slide_ids() {
+	static $cached_ids = null;
+
+	if ( null !== $cached_ids ) {
+		return $cached_ids;
+	}
+
+	$opts = fast_news_get_options();
+	if ( empty( $opts['show_featured_slider'] ) ) {
+		$cached_ids = array();
+		return $cached_ids;
+	}
+
+	$sticky = get_option( 'sticky_posts', array() );
+	$sticky = is_array( $sticky ) ? array_values( array_filter( array_map( 'absint', $sticky ) ) ) : array();
+	$ids    = array();
+
+	if ( ! empty( $sticky ) ) {
+		$sticky_q = new WP_Query(
+			array(
+				'post_type'           => 'post',
+				'post_status'         => 'publish',
+				'post__in'            => $sticky,
+				'posts_per_page'      => 4,
+				'ignore_sticky_posts' => true,
+				'no_found_rows'       => true,
+				'fields'              => 'ids',
+			)
+		);
+		$ids      = array_map( 'absint', $sticky_q->posts );
+	}
+
+	if ( count( $ids ) < 4 ) {
+		$fill_q = new WP_Query(
+			array(
+				'post_type'           => 'post',
+				'post_status'         => 'publish',
+				'post__not_in'        => $ids,
+				'posts_per_page'      => 4 - count( $ids ),
+				'ignore_sticky_posts' => true,
+				'no_found_rows'       => true,
+				'fields'              => 'ids',
+			)
+		);
+		$ids    = array_merge( $ids, array_map( 'absint', $fill_q->posts ) );
+	}
+
+	$cached_ids = array_values( array_unique( array_filter( $ids ) ) );
+	return $cached_ids;
+}
+
+/**
+ * Estimate reading time in minutes for a post (Unicode-safe, skips password-protected content).
  *
  * @param int $post_id Optional post ID.
  * @return string
  */
-function ultra_fast_estimate_reading_time( $post_id = 0 ) {
-	$content = get_post_field( 'post_content', $post_id ? $post_id : get_the_ID() );
-	$words   = str_word_count( wp_strip_all_tags( strip_shortcodes( (string) $content ) ) );
+function fast_news_estimate_reading_time( $post_id = 0 ) {
+	$target_id = $post_id ? absint( $post_id ) : get_the_ID();
+	if ( ! $target_id || post_password_required( $target_id ) ) {
+		return '';
+	}
+
+	$content = get_post_field( 'post_content', $target_id );
+	$text    = trim( wp_strip_all_tags( strip_shortcodes( (string) $content ) ) );
+	$tokens  = '' !== $text ? preg_split( '/\s+/u', $text, -1, PREG_SPLIT_NO_EMPTY ) : array();
+	$words   = is_array( $tokens ) ? count( $tokens ) : 0;
 	$minutes = max( 1, (int) ceil( $words / 220 ) );
 
 	return sprintf(
 		/* translators: %d: estimated reading time in minutes */
-		_n( '%d minute read', '%d minutes read', $minutes, 'ultra-fast' ),
+		_n( '%d min read', '%d min read', $minutes, 'fast-news' ),
 		$minutes
 	);
 }
@@ -202,13 +320,13 @@ function ultra_fast_estimate_reading_time( $post_id = 0 ) {
  * @param int $length Default word length.
  * @return int
  */
-function ultra_fast_excerpt_length( $length ) {
+function fast_news_excerpt_length( $length ) {
 	if ( is_admin() ) {
 		return $length;
 	}
 	return 26;
 }
-add_filter( 'excerpt_length', 'ultra_fast_excerpt_length' );
+add_filter( 'excerpt_length', 'fast_news_excerpt_length' );
 
 /**
  * Clean ellipsis suffix on auto-generated excerpts.
@@ -216,20 +334,20 @@ add_filter( 'excerpt_length', 'ultra_fast_excerpt_length' );
  * @param string $more Default suffix.
  * @return string
  */
-function ultra_fast_excerpt_more( $more ) {
+function fast_news_excerpt_more( $more ) {
 	if ( is_admin() ) {
 		return $more;
 	}
-	return '&hellip;';
+	return '…';
 }
-add_filter( 'excerpt_more', 'ultra_fast_excerpt_more' );
+add_filter( 'excerpt_more', 'fast_news_excerpt_more' );
 
 /**
  * Return strict wp_kses allowlist for inline decorative SVG icons.
  *
  * @return array<string, array<string, bool>>
  */
-function ultra_fast_allowed_svg_tags() {
+function fast_news_allowed_svg_tags() {
 	return array(
 		'svg'      => array(
 			'xmlns'           => true,
@@ -295,7 +413,7 @@ function ultra_fast_allowed_svg_tags() {
  * @param string $name Icon slug.
  * @return string
  */
-function ultra_fast_icon_svg( $name ) {
+function fast_news_icon_svg( $name ) {
 	$icons = array(
 		'search'        => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
 		'menu'          => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>',
@@ -330,7 +448,7 @@ function ultra_fast_icon_svg( $name ) {
  * @param string $url Destination URL.
  * @return string
  */
-function ultra_fast_detect_social_icon( $url ) {
+function fast_news_detect_social_icon( $url ) {
 	if ( 0 === stripos( (string) $url, 'mailto:' ) ) {
 		return 'mail';
 	}
@@ -370,11 +488,11 @@ function ultra_fast_detect_social_icon( $url ) {
 }
 
 /**
- * Collect social links from native Social Links Menu or Appearance -> Ultra Fast Settings.
+ * Collect social links from native Social Links Menu or Customizer profile URLs.
  *
  * @return array<int, array<string, string>>
  */
-function ultra_fast_get_social_links() {
+function fast_news_get_social_links() {
 	$links     = array();
 	$locations = get_nav_menu_locations();
 
@@ -386,7 +504,7 @@ function ultra_fast_get_social_links() {
 				if ( '' === $url ) {
 					continue;
 				}
-				$icon    = ultra_fast_detect_social_icon( $url );
+				$icon    = fast_news_detect_social_icon( $url );
 				$label   = ! empty( $item->title ) ? (string) $item->title : ucfirst( $icon );
 				$links[] = array(
 					'url'   => $url,
@@ -401,7 +519,7 @@ function ultra_fast_get_social_links() {
 		return $links;
 	}
 
-	$opts = ultra_fast_get_options();
+	$opts = fast_news_get_options();
 	$map  = array(
 		'social_instagram' => array( 'instagram', 'Instagram' ),
 		'social_x'         => array( 'x', 'X' ),
@@ -427,28 +545,28 @@ function ultra_fast_get_social_links() {
 }
 
 /**
- * Render social media icons from native Social Links Menu or Settings URLs.
+ * Render social media icons from native Social Links Menu or Customizer URLs.
  *
- * @param string $variant Optional visual style variant: 'orb', 'outline', or 'pill'.
+ * @param string $variant Optional visual style variant: 'outline', 'orb', or 'pill'.
  */
-function ultra_fast_render_social_menu( $variant = '' ) {
-	$links = ultra_fast_get_social_links();
+function fast_news_render_social_menu( $variant = '' ) {
+	$links = fast_news_get_social_links();
 	if ( empty( $links ) ) {
 		return;
 	}
 
-	$opts             = ultra_fast_get_options();
-	$raw_variant      = '' !== $variant ? $variant : ( isset( $opts['social_style'] ) ? (string) $opts['social_style'] : 'orb' );
-	$allowed_variants = array( 'orb', 'outline', 'pill' );
-	$clean_variant    = in_array( $raw_variant, $allowed_variants, true ) ? $raw_variant : 'orb';
-	$svg_allowed      = ultra_fast_allowed_svg_tags();
+	$opts             = fast_news_get_options();
+	$raw_variant      = '' !== $variant ? $variant : ( isset( $opts['social_style'] ) ? (string) $opts['social_style'] : 'outline' );
+	$allowed_variants = array( 'outline', 'orb', 'pill' );
+	$clean_variant    = in_array( $raw_variant, $allowed_variants, true ) ? $raw_variant : 'outline';
+	$svg_allowed      = fast_news_allowed_svg_tags();
 
-	echo '<nav class="uf-social-nav uf-social-' . esc_attr( $clean_variant ) . '" aria-label="' . esc_attr__( 'Social Links', 'ultra-fast' ) . '"><ul class="uf-social-list">';
+	echo '<nav class="fn-social-nav fn-social-' . esc_attr( $clean_variant ) . '" aria-label="' . esc_attr__( 'Social Links', 'fast-news' ) . '"><ul class="fn-social-list">';
 	foreach ( $links as $link ) {
-		echo '<li><a class="uf-social-link" href="' . esc_url( $link['url'] ) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr( $link['label'] ) . '">';
-		echo wp_kses( ultra_fast_icon_svg( $link['icon'] ), $svg_allowed );
+		echo '<li><a class="fn-social-link" href="' . esc_url( $link['url'] ) . '" target="_blank" rel="noopener noreferrer" aria-label="' . esc_attr( $link['label'] ) . '">';
+		echo wp_kses( fast_news_icon_svg( $link['icon'] ), $svg_allowed );
 		if ( 'pill' === $clean_variant && '' !== $link['label'] ) {
-			echo '<span class="uf-social-label">' . esc_html( $link['label'] ) . '</span>';
+			echo '<span class="fn-social-label">' . esc_html( $link['label'] ) . '</span>';
 		}
 		echo '</a></li>';
 	}
@@ -456,12 +574,12 @@ function ultra_fast_render_social_menu( $variant = '' ) {
 }
 
 /**
- * Check whether any Contact option is configured in Appearance -> Ultra Fast Settings.
+ * Check whether any Contact option is configured in Customizer.
  *
  * @return bool
  */
-function ultra_fast_has_contact_info() {
-	$opts = ultra_fast_get_options();
+function fast_news_has_contact_info() {
+	$opts = fast_news_get_options();
 	return (
 		! empty( $opts['contact_email'] ) ||
 		! empty( $opts['contact_phone'] ) ||
@@ -477,7 +595,7 @@ function ultra_fast_has_contact_info() {
  * @param string $raw Raw phone number or URL.
  * @return string
  */
-function ultra_fast_format_whatsapp_url( $raw ) {
+function fast_news_format_whatsapp_url( $raw ) {
 	$raw = trim( (string) $raw );
 	if ( '' === $raw ) {
 		return '';
@@ -494,62 +612,74 @@ function ultra_fast_format_whatsapp_url( $raw ) {
  *
  * @param bool $show_button Whether to render the Contact Page CTA button if configured.
  */
-function ultra_fast_render_contact_details( $show_button = true ) {
-	if ( ! ultra_fast_has_contact_info() ) {
+function fast_news_render_contact_details( $show_button = true ) {
+	if ( ! fast_news_has_contact_info() ) {
 		return;
 	}
 
-	$opts        = ultra_fast_get_options();
-	$svg_allowed = ultra_fast_allowed_svg_tags();
-
-	echo '<ul class="uf-contact-list">';
+	$opts        = fast_news_get_options();
+	$svg_allowed = fast_news_allowed_svg_tags();
+	$items       = array();
 
 	if ( ! empty( $opts['contact_email'] ) ) {
-		echo '<li class="uf-contact-item"><a class="uf-contact-link" href="mailto:' . esc_attr( antispambot( $opts['contact_email'] ) ) . '">';
-		echo '<span class="uf-contact-icon">' . wp_kses( ultra_fast_icon_svg( 'mail' ), $svg_allowed ) . '</span>';
-		echo '<span>' . esc_html( antispambot( $opts['contact_email'] ) ) . '</span>';
-		echo '</a></li>';
+		$email = sanitize_email( (string) $opts['contact_email'] );
+		if ( '' !== $email ) {
+			$items[] = '<li class="fn-contact-item"><a class="fn-contact-link" href="' . esc_url( 'mailto:' . $email ) . '">'
+				. '<span class="fn-contact-icon">' . wp_kses( fast_news_icon_svg( 'mail' ), $svg_allowed ) . '</span>'
+				. '<span>' . esc_html( $email ) . '</span>'
+				. '</a></li>';
+		}
 	}
 
 	if ( ! empty( $opts['contact_phone'] ) ) {
-		$tel_href = preg_replace( '/[^0-9+]/', '', (string) $opts['contact_phone'] );
-		echo '<li class="uf-contact-item"><a class="uf-contact-link" href="tel:' . esc_attr( $tel_href ) . '">';
-		echo '<span class="uf-contact-icon">' . wp_kses( ultra_fast_icon_svg( 'phone' ), $svg_allowed ) . '</span>';
-		echo '<span>' . esc_html( $opts['contact_phone'] ) . '</span>';
-		echo '</a></li>';
+		$phone    = trim( (string) $opts['contact_phone'] );
+		$tel_href = preg_replace( '/[^0-9+]/', '', $phone );
+		if ( '' !== $tel_href ) {
+			$items[] = '<li class="fn-contact-item"><a class="fn-contact-link" href="' . esc_attr( 'tel:' . $tel_href ) . '">'
+				. '<span class="fn-contact-icon">' . wp_kses( fast_news_icon_svg( 'phone' ), $svg_allowed ) . '</span>'
+				. '<span>' . esc_html( $phone ) . '</span>'
+				. '</a></li>';
+		} else {
+			$items[] = '<li class="fn-contact-item fn-contact-text">'
+				. '<span class="fn-contact-icon">' . wp_kses( fast_news_icon_svg( 'phone' ), $svg_allowed ) . '</span>'
+				. '<span>' . esc_html( $phone ) . '</span>'
+				. '</li>';
+		}
 	}
 
 	if ( ! empty( $opts['contact_whatsapp'] ) ) {
-		$wa_url = ultra_fast_format_whatsapp_url( $opts['contact_whatsapp'] );
+		$wa_url = fast_news_format_whatsapp_url( $opts['contact_whatsapp'] );
 		if ( '' !== $wa_url ) {
-			echo '<li class="uf-contact-item"><a class="uf-contact-link" href="' . esc_url( $wa_url ) . '" target="_blank" rel="noopener noreferrer">';
-			echo '<span class="uf-contact-icon">' . wp_kses( ultra_fast_icon_svg( 'whatsapp' ), $svg_allowed ) . '</span>';
-			echo '<span>' . esc_html__( 'WhatsApp', 'ultra-fast' ) . '</span>';
-			echo '</a></li>';
+			$items[] = '<li class="fn-contact-item"><a class="fn-contact-link" href="' . esc_url( $wa_url ) . '" target="_blank" rel="noopener noreferrer">'
+				. '<span class="fn-contact-icon">' . wp_kses( fast_news_icon_svg( 'whatsapp' ), $svg_allowed ) . '</span>'
+				. '<span>' . esc_html__( 'WhatsApp', 'fast-news' ) . '</span>'
+				. '</a></li>';
 		}
 	}
 
 	if ( ! empty( $opts['contact_address'] ) ) {
-		echo '<li class="uf-contact-item uf-contact-text">';
-		echo '<span class="uf-contact-icon">' . wp_kses( ultra_fast_icon_svg( 'map-pin' ), $svg_allowed ) . '</span>';
-		echo '<span>' . esc_html( $opts['contact_address'] ) . '</span>';
-		echo '</li>';
+		$items[] = '<li class="fn-contact-item fn-contact-text">'
+			. '<span class="fn-contact-icon">' . wp_kses( fast_news_icon_svg( 'map-pin' ), $svg_allowed ) . '</span>'
+			. '<span>' . esc_html( $opts['contact_address'] ) . '</span>'
+			. '</li>';
 	}
 
-	echo '</ul>';
+	if ( ! empty( $items ) ) {
+		echo '<ul class="fn-contact-list">' . implode( '', $items ) . '</ul>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Every item escaped during assembly above.
+	}
 
 	if ( $show_button && ! empty( $opts['contact_page_url'] ) ) {
-		$btn_label = ! empty( $opts['contact_btn_label'] ) ? $opts['contact_btn_label'] : __( 'Contact Us', 'ultra-fast' );
-		echo '<p class="uf-contact-cta"><a class="uf-btn uf-btn-primary uf-contact-btn" href="' . esc_url( $opts['contact_page_url'] ) . '">' . esc_html( $btn_label ) . '</a></p>';
+		$btn_label = ! empty( $opts['contact_btn_label'] ) ? $opts['contact_btn_label'] : __( 'Contact Us', 'fast-news' );
+		echo '<p class="fn-contact-cta"><a class="fn-btn fn-btn-primary fn-contact-btn" href="' . esc_url( $opts['contact_page_url'] ) . '">' . esc_html( $btn_label ) . '</a></p>';
 	}
 }
 
 /**
  * Fallback primary navigation menu listing Home and up to 6 published pages.
  */
-function ultra_fast_fallback_nav() {
-	echo '<ul class="uf-nav-list">';
-	echo '<li class="menu-item' . ( is_front_page() ? ' current-menu-item' : '' ) . '"><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Home', 'ultra-fast' ) . '</a></li>';
+function fast_news_fallback_nav() {
+	echo '<ul class="fn-nav-list">';
+	echo '<li class="menu-item' . ( is_front_page() ? ' current-menu-item' : '' ) . '"><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Home', 'fast-news' ) . '</a></li>';
 
 	$pages = get_pages(
 		array(
@@ -562,7 +692,7 @@ function ultra_fast_fallback_nav() {
 	if ( ! empty( $pages ) ) {
 		foreach ( $pages as $page ) {
 			$is_current = is_page( $page->ID );
-			echo '<li class="menu-item' . ( $is_current ? ' current-menu-item' : '' ) . '"><a href="' . esc_url( get_permalink( $page->ID ) ) . '">' . esc_html( ultra_fast_get_post_title( $page->ID ) ) . '</a></li>';
+			echo '<li class="menu-item' . ( $is_current ? ' current-menu-item' : '' ) . '"><a href="' . esc_url( get_permalink( $page->ID ) ) . '">' . wp_kses_post( fast_news_get_post_title( $page->ID ) ) . '</a></li>';
 		}
 	}
 	echo '</ul>';
@@ -575,8 +705,8 @@ function ultra_fast_fallback_nav() {
  * @param int $size      Avatar width & height in pixels.
  * @return string
  */
-function ultra_fast_get_author_avatar_html( $author_id, $size = 64 ) {
-	$opts = ultra_fast_get_options();
+function fast_news_get_author_avatar_html( $author_id, $size = 64 ) {
+	$opts = fast_news_get_options();
 	$size = max( 24, absint( $size ) );
 
 	if ( ! empty( $opts['author_bio_avatar_id'] ) ) {
@@ -585,7 +715,7 @@ function ultra_fast_get_author_avatar_html( $author_id, $size = 64 ) {
 			array( $size, $size ),
 			false,
 			array(
-				'class'    => 'uf-author-avatar',
+				'class'    => 'fn-author-avatar',
 				'width'    => $size,
 				'height'   => $size,
 				'loading'  => 'lazy',
@@ -605,7 +735,7 @@ function ultra_fast_get_author_avatar_html( $author_id, $size = 64 ) {
 			'',
 			get_the_author_meta( 'display_name', $author_id ),
 			array(
-				'class'      => 'uf-author-avatar',
+				'class'      => 'fn-author-avatar',
 				'extra_attr' => 'loading="lazy" decoding="async"',
 			)
 		);
@@ -614,5 +744,5 @@ function ultra_fast_get_author_avatar_html( $author_id, $size = 64 ) {
 		}
 	}
 
-	return '<img class="uf-author-avatar" src="' . esc_url( get_template_directory_uri() . '/assets/images/default-avatar.svg' ) . '" alt="' . esc_attr( get_the_author_meta( 'display_name', $author_id ) ) . '" width="' . esc_attr( (string) $size ) . '" height="' . esc_attr( (string) $size ) . '" loading="lazy" decoding="async" />';
+	return '<img class="fn-author-avatar" src="' . esc_url( get_template_directory_uri() . '/assets/images/default-avatar.svg' ) . '" alt="' . esc_attr( get_the_author_meta( 'display_name', $author_id ) ) . '" width="' . esc_attr( (string) $size ) . '" height="' . esc_attr( (string) $size ) . '" loading="lazy" decoding="async" />';
 }

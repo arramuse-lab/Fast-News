@@ -2,15 +2,15 @@
 /**
  * Theme header template.
  *
- * @package Ultra Fast
+ * @package Fast_News
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$ultra_fast_opts       = ultra_fast_get_options();
-$ultra_fast_svg        = ultra_fast_allowed_svg_tags();
-$ultra_fast_is_home_h1 = ( is_front_page() && is_home() && ! is_paged() );
-$ultra_fast_desc       = get_bloginfo( 'description', 'display' );
+$fast_news_opts       = fast_news_get_options();
+$fast_news_svg        = fast_news_allowed_svg_tags();
+$fast_news_is_home_h1 = ( is_front_page() && is_home() && ! is_paged() );
+$fast_news_desc       = get_bloginfo( 'description' );
 ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
@@ -22,106 +22,96 @@ $ultra_fast_desc       = get_bloginfo( 'description', 'display' );
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 
-<a class="uf-skip-link screen-reader-text" href="#uf-main"><?php esc_html_e( 'Skip to content', 'ultra-fast' ); ?></a>
+<a class="fn-skip-link screen-reader-text" href="#fn-main"><?php esc_html_e( 'Skip to content', 'fast-news' ); ?></a>
 
-<?php if ( ! empty( $ultra_fast_opts['ambient_glow'] ) ) : ?>
-	<div class="uf-ambient-layer" aria-hidden="true"></div>
+<?php if ( ! empty( $fast_news_opts['ambient_glow'] ) && ! get_background_image() ) : ?>
+	<div class="fn-ambient-layer" aria-hidden="true"></div>
 <?php endif; ?>
 
-<header class="uf-header" role="banner">
-	<div class="uf-container uf-header-inner">
-		<div class="uf-brand">
+<header id="fn-header" class="fn-header" role="banner">
+	<div class="fn-container fn-header-inner">
+		<div class="fn-brand">
 			<?php if ( has_custom_logo() ) : ?>
-				<div class="uf-logo-wrap"><?php the_custom_logo(); ?></div>
-			<?php else : ?>
-				<a class="uf-logo-wrap uf-default-logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" tabindex="-1" aria-hidden="true">
-					<img
-						src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/flash-news-logo.svg' ); ?>"
-						alt=""
-						width="38"
-						height="38"
-						decoding="async"
-					/>
-				</a>
+				<div class="fn-logo-wrap"><?php the_custom_logo(); ?></div>
 			<?php endif; ?>
 
-			<div class="uf-brand-text">
-				<?php if ( $ultra_fast_is_home_h1 ) : ?>
-					<h1 class="uf-site-title">
+			<div class="fn-brand-text">
+				<?php if ( $fast_news_is_home_h1 ) : ?>
+					<h1 class="fn-site-title">
 						<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a>
 					</h1>
 				<?php else : ?>
-					<p class="uf-site-title">
+					<p class="fn-site-title">
 						<a href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home"><?php bloginfo( 'name' ); ?></a>
 					</p>
 				<?php endif; ?>
 
-				<?php if ( $ultra_fast_desc || is_customize_preview() ) : ?>
-					<p class="uf-site-tagline"><?php echo esc_html( $ultra_fast_desc ); ?></p>
+				<?php if ( '' !== $fast_news_desc || is_customize_preview() ) : ?>
+					<p class="fn-site-tagline"><?php echo esc_html( $fast_news_desc ); ?></p>
 				<?php endif; ?>
 			</div>
 		</div>
 
-		<nav id="uf-primary-nav" class="uf-primary-nav" aria-label="<?php esc_attr_e( 'Primary Navigation', 'ultra-fast' ); ?>">
+		<nav id="fn-primary-nav" class="fn-primary-nav" aria-label="<?php esc_attr_e( 'Primary Navigation', 'fast-news' ); ?>">
 			<?php
 			wp_nav_menu(
 				array(
 					'theme_location' => 'primary',
-					'menu_class'     => 'uf-nav-list',
+					'menu_class'     => 'fn-nav-list',
 					'container'      => false,
 					'depth'          => 3,
-					'fallback_cb'    => 'ultra_fast_fallback_nav',
+					'fallback_cb'    => 'fast_news_fallback_nav',
 				)
 			);
 			?>
 		</nav>
 
-		<div class="uf-header-actions">
-			<?php if ( ! empty( $ultra_fast_opts['cta_label'] ) && ! empty( $ultra_fast_opts['cta_url'] ) ) : ?>
-				<a class="uf-btn uf-btn-primary uf-header-cta" href="<?php echo esc_url( $ultra_fast_opts['cta_url'] ); ?>">
-					<?php echo esc_html( $ultra_fast_opts['cta_label'] ); ?>
+		<div class="fn-header-actions">
+			<?php if ( ! empty( $fast_news_opts['cta_label'] ) && ! empty( $fast_news_opts['cta_url'] ) ) : ?>
+				<a class="fn-btn fn-btn-primary fn-header-cta" href="<?php echo esc_url( $fast_news_opts['cta_url'] ); ?>">
+					<?php echo esc_html( $fast_news_opts['cta_label'] ); ?>
 				</a>
 			<?php endif; ?>
 
 			<button
 				type="button"
-				id="uf-search-toggle"
-				class="uf-icon-btn"
-				aria-label="<?php esc_attr_e( 'Toggle search', 'ultra-fast' ); ?>"
+				id="fn-search-toggle"
+				class="fn-icon-btn"
+				aria-label="<?php esc_attr_e( 'Toggle search', 'fast-news' ); ?>"
 				aria-expanded="false"
-				aria-controls="uf-search-popover"
+				aria-controls="fn-search-popover"
 			>
-				<?php echo wp_kses( ultra_fast_icon_svg( 'search' ), $ultra_fast_svg ); ?>
+				<?php echo wp_kses( fast_news_icon_svg( 'search' ), $fast_news_svg ); ?>
 			</button>
 
 			<button
 				type="button"
-				id="uf-menu-toggle"
-				class="uf-icon-btn uf-menu-toggle"
-				aria-label="<?php esc_attr_e( 'Toggle navigation menu', 'ultra-fast' ); ?>"
+				id="fn-menu-toggle"
+				class="fn-icon-btn fn-menu-toggle"
+				aria-label="<?php esc_attr_e( 'Toggle navigation menu', 'fast-news' ); ?>"
 				aria-expanded="false"
-				aria-controls="uf-primary-nav"
+				aria-controls="fn-primary-nav"
 			>
-				<?php echo wp_kses( ultra_fast_icon_svg( 'menu' ), $ultra_fast_svg ); ?>
+				<?php echo wp_kses( fast_news_icon_svg( 'menu' ), $fast_news_svg ); ?>
 			</button>
 		</div>
 	</div>
 
-	<div id="uf-search-popover" class="uf-search-popover" hidden>
-		<div class="uf-container uf-search-popover-inner">
+	<div id="fn-search-popover" class="fn-search-popover" hidden>
+		<div class="fn-container fn-search-popover-inner">
 			<?php get_search_form(); ?>
 		</div>
 	</div>
 </header>
 
 <?php if ( has_header_image() ) : ?>
-	<div class="uf-custom-header-banner">
-		<div class="uf-container">
-			<div class="uf-header-image-frame">
+	<div class="fn-custom-header-banner">
+		<div class="fn-container">
+			<div class="fn-header-image-frame">
 				<?php the_header_image_tag(); ?>
 			</div>
 		</div>
 	</div>
 <?php endif; ?>
 
-<div class="uf-site-shell">
+<div class="fn-site-shell">

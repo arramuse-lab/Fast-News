@@ -3,193 +3,158 @@
  * Accessible Featured Articles slideshow template part.
  *
  * Displays sticky posts first (backfilled with recent posts up to 4 slides)
- * with GPU-accelerated horizontal transitions, pause/play control, keyboard
- * arrows, touch swipe, and prefers-reduced-motion support.
+ * with GPU-accelerated horizontal transitions, keyboard arrows, touch swipe,
+ * inert off-screen slides, and prefers-reduced-motion support.
  *
- * @package Ultra_Fast
+ * @package Fast_News
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$ultra_fast_opts = ultra_fast_get_options();
-if ( empty( $ultra_fast_opts['show_featured_slider'] ) ) {
+$fast_news_ids = fast_news_get_featured_slide_ids();
+if ( empty( $fast_news_ids ) ) {
 	return;
 }
 
-$ultra_fast_sticky = get_option( 'sticky_posts', array() );
-$ultra_fast_sticky = is_array( $ultra_fast_sticky ) ? array_values( array_filter( array_map( 'absint', $ultra_fast_sticky ) ) ) : array();
-$ultra_fast_ids    = array();
-
-if ( ! empty( $ultra_fast_sticky ) ) {
-	$ultra_fast_sticky_q = new WP_Query(
-		array(
-			'post_type'           => 'post',
-			'post_status'         => 'publish',
-			'post__in'            => $ultra_fast_sticky,
-			'posts_per_page'      => 4,
-			'ignore_sticky_posts' => true,
-			'no_found_rows'       => true,
-			'fields'              => 'ids',
-		)
-	);
-	$ultra_fast_ids      = $ultra_fast_sticky_q->posts;
-}
-
-if ( count( $ultra_fast_ids ) < 4 ) {
-	$ultra_fast_fill_q = new WP_Query(
-		array(
-			'post_type'           => 'post',
-			'post_status'         => 'publish',
-			'post__not_in'        => $ultra_fast_ids,
-			'posts_per_page'      => 4 - count( $ultra_fast_ids ),
-			'ignore_sticky_posts' => true,
-			'no_found_rows'       => true,
-			'fields'              => 'ids',
-		)
-	);
-	$ultra_fast_ids    = array_merge( $ultra_fast_ids, $ultra_fast_fill_q->posts );
-}
-
-if ( empty( $ultra_fast_ids ) ) {
-	return;
-}
-
-$ultra_fast_slides = new WP_Query(
+$fast_news_slides = new WP_Query(
 	array(
 		'post_type'           => 'post',
 		'post_status'         => 'publish',
-		'post__in'            => $ultra_fast_ids,
+		'post__in'            => $fast_news_ids,
 		'orderby'             => 'post__in',
-		'posts_per_page'      => count( $ultra_fast_ids ),
+		'posts_per_page'      => count( $fast_news_ids ),
 		'ignore_sticky_posts' => true,
 		'no_found_rows'       => true,
 	)
 );
 
-if ( ! $ultra_fast_slides->have_posts() ) {
+if ( ! $fast_news_slides->have_posts() ) {
 	return;
 }
 
-$ultra_fast_svg         = ultra_fast_allowed_svg_tags();
-$ultra_fast_slide_count = $ultra_fast_slides->post_count;
-$ultra_fast_slide_idx   = 0;
+$fast_news_svg         = fast_news_allowed_svg_tags();
+$fast_news_slide_count = $fast_news_slides->post_count;
+$fast_news_slide_idx   = 0;
 ?>
 <section
-	class="uf-featured-slider uf-surface"
-	aria-roledescription="<?php esc_attr_e( 'carousel', 'ultra-fast' ); ?>"
-	aria-label="<?php esc_attr_e( 'Featured Articles', 'ultra-fast' ); ?>"
-	data-uf-slider
+	class="fn-featured-slider fn-surface"
+	aria-roledescription="<?php esc_attr_e( 'carousel', 'fast-news' ); ?>"
+	aria-label="<?php esc_attr_e( 'Featured Articles', 'fast-news' ); ?>"
+	data-fn-slider
 	data-autoplay="5500"
 >
-	<div class="uf-slider-viewport">
-		<div class="uf-slider-track" data-uf-track>
+	<div class="fn-slider-viewport">
+		<div class="fn-slider-track" data-fn-track>
 			<?php
-			while ( $ultra_fast_slides->have_posts() ) :
-				$ultra_fast_slides->the_post();
-				$ultra_fast_slide_cats = get_the_category();
-				$ultra_fast_is_first   = ( 0 === $ultra_fast_slide_idx );
-				$ultra_fast_img_attrs  = $ultra_fast_is_first
+			while ( $fast_news_slides->have_posts() ) :
+				$fast_news_slides->the_post();
+				$fast_news_slide_cats = get_the_category();
+				$fast_news_read_time  = fast_news_estimate_reading_time();
+				$fast_news_is_first   = ( 0 === $fast_news_slide_idx );
+				$fast_news_img_attrs  = $fast_news_is_first
 					? array(
 						'loading'       => 'eager',
 						'decoding'      => 'sync',
 						'fetchpriority' => 'high',
-						'class'         => 'uf-slide-img',
+						'class'         => 'fn-slide-img',
 					)
 					: array(
 						'loading'  => 'lazy',
 						'decoding' => 'async',
-						'class'    => 'uf-slide-img',
+						'class'    => 'fn-slide-img',
 					);
 				?>
 				<article
-					class="uf-slide<?php echo has_post_thumbnail() ? '' : ' uf-slide-no-media'; ?>"
+					class="fn-slide<?php echo has_post_thumbnail() ? '' : ' fn-slide-no-media'; ?>"
 					role="group"
-					aria-roledescription="<?php esc_attr_e( 'slide', 'ultra-fast' ); ?>"
-					aria-label="<?php echo esc_attr( sprintf( /* translators: 1: slide number, 2: total slides */ __( '%1$d of %2$d', 'ultra-fast' ), $ultra_fast_slide_idx + 1, $ultra_fast_slide_count ) ); ?>"
-					data-uf-slide
+					aria-roledescription="<?php esc_attr_e( 'slide', 'fast-news' ); ?>"
+					aria-label="<?php echo esc_attr( sprintf( /* translators: 1: slide number, 2: total slides */ __( '%1$d of %2$d', 'fast-news' ), $fast_news_slide_idx + 1, $fast_news_slide_count ) ); ?>"
+					data-fn-slide
 				>
 					<?php if ( has_post_thumbnail() ) : ?>
-						<a class="uf-slide-media" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
-							<?php the_post_thumbnail( 'ultra-fast-card', $ultra_fast_img_attrs ); ?>
+						<a class="fn-slide-media" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
+							<?php the_post_thumbnail( 'fast-news-card', $fast_news_img_attrs ); ?>
 						</a>
 					<?php endif; ?>
 
-					<div class="uf-slide-body">
-						<div class="uf-card-meta-top">
-							<span class="uf-badge uf-badge-sticky"><?php esc_html_e( 'Featured', 'ultra-fast' ); ?></span>
-							<?php if ( ! empty( $ultra_fast_slide_cats ) && ! is_wp_error( $ultra_fast_slide_cats ) ) : ?>
-								<a class="uf-cat-link" href="<?php echo esc_url( get_category_link( $ultra_fast_slide_cats[0]->term_id ) ); ?>">
-									<?php echo esc_html( $ultra_fast_slide_cats[0]->name ); ?>
+					<div class="fn-slide-body">
+						<div class="fn-card-meta-top">
+							<span class="fn-badge fn-badge-sticky"><?php esc_html_e( 'Featured', 'fast-news' ); ?></span>
+							<?php if ( ! empty( $fast_news_slide_cats ) && ! is_wp_error( $fast_news_slide_cats ) ) : ?>
+								<a class="fn-cat-link" href="<?php echo esc_url( get_category_link( $fast_news_slide_cats[0]->term_id ) ); ?>">
+									<?php echo esc_html( $fast_news_slide_cats[0]->name ); ?>
 								</a>
 							<?php endif; ?>
 						</div>
 
-						<h2 class="uf-slide-title">
-							<a href="<?php the_permalink(); ?>"><?php echo esc_html( ultra_fast_get_post_title() ); ?></a>
+						<h2 class="fn-slide-title">
+							<a href="<?php the_permalink(); ?>"><?php echo wp_kses_post( fast_news_get_post_title() ); ?></a>
 						</h2>
 
-						<div class="uf-card-excerpt">
+						<div class="fn-card-excerpt">
 							<?php the_excerpt(); ?>
 						</div>
 
-						<footer class="uf-card-footer">
-							<div class="uf-card-meta">
-								<a class="uf-card-date-link" href="<?php the_permalink(); ?>">
+						<footer class="fn-card-footer">
+							<div class="fn-card-meta">
+								<a class="fn-card-date-link" href="<?php the_permalink(); ?>">
 									<time datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>">
 										<?php echo esc_html( get_the_date( '' ) ); ?>
 									</time>
 								</a>
-								<span class="uf-meta-dot" aria-hidden="true">&middot;</span>
-								<span class="uf-reading-time"><?php echo esc_html( ultra_fast_estimate_reading_time() ); ?></span>
+								<?php if ( '' !== $fast_news_read_time ) : ?>
+									<span class="fn-meta-dot" aria-hidden="true">&middot;</span>
+									<span class="fn-reading-time"><?php echo esc_html( $fast_news_read_time ); ?></span>
+								<?php endif; ?>
 							</div>
-							<a class="uf-read-more" href="<?php the_permalink(); ?>">
-								<?php esc_html_e( 'Read story', 'ultra-fast' ); ?>
+							<a class="fn-read-more" href="<?php the_permalink(); ?>">
+								<?php esc_html_e( 'Read story', 'fast-news' ); ?>
 							</a>
 						</footer>
 					</div>
 				</article>
 				<?php
-				++$ultra_fast_slide_idx;
+				++$fast_news_slide_idx;
 			endwhile;
 			?>
 		</div>
 	</div>
 
-	<?php if ( $ultra_fast_slide_count > 1 ) : ?>
-		<div class="uf-slider-controls">
-			<div class="uf-slider-dots" role="tablist" aria-label="<?php esc_attr_e( 'Choose a featured slide', 'ultra-fast' ); ?>">
-				<?php for ( $ultra_fast_d = 0; $ultra_fast_d < $ultra_fast_slide_count; $ultra_fast_d++ ) : ?>
+	<?php if ( $fast_news_slide_count > 1 ) : ?>
+		<div class="fn-slider-controls">
+			<div class="fn-slider-dots" role="group" aria-label="<?php esc_attr_e( 'Choose a featured slide', 'fast-news' ); ?>">
+				<?php for ( $fast_news_d = 0; $fast_news_d < $fast_news_slide_count; $fast_news_d++ ) : ?>
 					<button
 						type="button"
-						class="uf-slider-dot<?php echo ( 0 === $ultra_fast_d ) ? ' is-active' : ''; ?>"
-						data-uf-dot="<?php echo esc_attr( (string) $ultra_fast_d ); ?>"
-						aria-label="<?php echo esc_attr( sprintf( /* translators: %d: slide number */ __( 'Show slide %d', 'ultra-fast' ), $ultra_fast_d + 1 ) ); ?>"
-						aria-current="<?php echo ( 0 === $ultra_fast_d ) ? 'true' : 'false'; ?>"
+						class="fn-slider-dot<?php echo ( 0 === $fast_news_d ) ? ' is-active' : ''; ?>"
+						data-fn-dot="<?php echo esc_attr( (string) $fast_news_d ); ?>"
+						aria-label="<?php echo esc_attr( sprintf( /* translators: %d: slide number */ __( 'Show slide %d', 'fast-news' ), $fast_news_d + 1 ) ); ?>"
+						aria-current="<?php echo ( 0 === $fast_news_d ) ? 'true' : 'false'; ?>"
 					></button>
 				<?php endfor; ?>
 			</div>
 
-			<div class="uf-slider-buttons">
+			<div class="fn-slider-buttons">
 				<button
 					type="button"
-					class="uf-slider-btn"
-					data-uf-prev
-					aria-label="<?php esc_attr_e( 'Previous featured article', 'ultra-fast' ); ?>"
+					class="fn-slider-btn"
+					data-fn-prev
+					aria-label="<?php esc_attr_e( 'Previous featured article', 'fast-news' ); ?>"
 				>
-					<?php echo wp_kses( ultra_fast_icon_svg( 'arrow-left' ), $ultra_fast_svg ); ?>
+					<?php echo wp_kses( fast_news_icon_svg( 'arrow-left' ), $fast_news_svg ); ?>
 				</button>
 				<button
 					type="button"
-					class="uf-slider-btn"
-					data-uf-next
-					aria-label="<?php esc_attr_e( 'Next featured article', 'ultra-fast' ); ?>"
+					class="fn-slider-btn"
+					data-fn-next
+					aria-label="<?php esc_attr_e( 'Next featured article', 'fast-news' ); ?>"
 				>
-					<?php echo wp_kses( ultra_fast_icon_svg( 'arrow-right' ), $ultra_fast_svg ); ?>
+					<?php echo wp_kses( fast_news_icon_svg( 'arrow-right' ), $fast_news_svg ); ?>
 				</button>
 			</div>
 		</div>
-		<div class="uf-slider-progress" aria-hidden="true">
-			<span class="uf-slider-progress-bar" data-uf-progress></span>
+		<div class="fn-slider-progress" aria-hidden="true">
+			<span class="fn-slider-progress-bar" data-fn-progress></span>
 		</div>
 	<?php endif; ?>
 </section>

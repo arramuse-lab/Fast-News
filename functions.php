@@ -1,21 +1,20 @@
 <?php
 /**
- * Ultra Fast theme bootstrap.
+ * Fast News theme bootstrap.
  *
- * Keeps functions.php strictly thin by delegating all theme modules to inc/.
+ * Keeps functions.php thin by delegating modular theme functionality to inc/.
  *
- * @package Ultra Fast
+ * @package Fast_News
  */
 
 defined( 'ABSPATH' ) || exit;
 
-if ( ! defined( 'ULTRA_FAST_VERSION' ) ) {
-	define( 'ULTRA_FAST_VERSION', wp_get_theme( get_template() )->get( 'Version' ) );
+if ( ! defined( 'FAST_NEWS_VERSION' ) ) {
+	define( 'FAST_NEWS_VERSION', '1.0.0' );
 }
 
-require_once get_template_directory() . '/inc/settings.php';
+require_once get_template_directory() . '/inc/customizer.php';
 require_once get_template_directory() . '/inc/setup.php';
 require_once get_template_directory() . '/inc/breadcrumbs.php';
 require_once get_template_directory() . '/inc/performance.php';
 require_once get_template_directory() . '/inc/block-styles-patterns.php';
-require_once get_template_directory() . '/inc/admin-notice.php';

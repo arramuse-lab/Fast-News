@@ -2,69 +2,73 @@
 /**
  * "More Stories" editorial showcase band displayed above the footer on single posts.
  *
- * @package Ultra Fast
+ * @package Fast_News
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$ultra_fast_opts = ultra_fast_get_options();
-if ( empty( $ultra_fast_opts['show_more_stories'] ) ) {
+$fast_news_opts = fast_news_get_options();
+if ( empty( $fast_news_opts['show_more_stories'] ) ) {
 	return;
 }
 
-$ultra_fast_current_id = get_queried_object_id();
-$ultra_fast_stories    = new WP_Query(
+$fast_news_current_id = get_queried_object_id();
+$fast_news_stories    = new WP_Query(
 	array(
 		'post_type'           => 'post',
+		'post_status'         => 'publish',
 		'posts_per_page'      => 3,
-		'post__not_in'        => $ultra_fast_current_id ? array( $ultra_fast_current_id ) : array(),
+		'post__not_in'        => $fast_news_current_id ? array( $fast_news_current_id ) : array(),
 		'ignore_sticky_posts' => true,
 		'no_found_rows'       => true,
 	)
 );
 
-if ( ! $ultra_fast_stories->have_posts() ) {
+if ( ! $fast_news_stories->have_posts() ) {
 	return;
 }
+
+$fast_news_posts_page = (int) get_option( 'page_for_posts' );
+$fast_news_all_url    = ( $fast_news_posts_page > 0 ) ? get_permalink( $fast_news_posts_page ) : home_url( '/' );
 ?>
-<section class="uf-more-stories" aria-labelledby="uf-more-stories-heading">
-	<div class="uf-container">
-		<div class="uf-section-head">
-			<h2 id="uf-more-stories-heading" class="uf-section-title"><?php esc_html_e( 'More Stories', 'ultra-fast' ); ?></h2>
-			<a class="uf-section-link" href="<?php echo esc_url( get_permalink( get_option( 'page_for_posts' ) ) ? get_permalink( get_option( 'page_for_posts' ) ) : home_url( '/' ) ); ?>">
-				<?php esc_html_e( 'View all articles', 'ultra-fast' ); ?>
+<section class="fn-more-stories" aria-labelledby="fn-more-stories-heading">
+	<div class="fn-container">
+		<div class="fn-section-head">
+			<h2 id="fn-more-stories-heading" class="fn-section-title"><?php esc_html_e( 'More Stories', 'fast-news' ); ?></h2>
+			<a class="fn-section-link" href="<?php echo esc_url( $fast_news_all_url ); ?>">
+				<?php esc_html_e( 'View all articles', 'fast-news' ); ?>
 			</a>
 		</div>
 
-		<div class="uf-stories-grid">
+		<div class="fn-stories-grid">
 			<?php
-			while ( $ultra_fast_stories->have_posts() ) :
-				$ultra_fast_stories->the_post();
-				$ultra_fast_story_cats = get_the_category();
+			while ( $fast_news_stories->have_posts() ) :
+				$fast_news_stories->the_post();
+				$fast_news_story_cats = get_the_category();
 				?>
-				<article class="uf-story-card uf-surface">
+				<article class="fn-story-card fn-surface">
 					<?php if ( has_post_thumbnail() ) : ?>
-						<a class="uf-story-media" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
+						<a class="fn-story-media" href="<?php the_permalink(); ?>" tabindex="-1" aria-hidden="true">
 							<?php
 							the_post_thumbnail(
-								'ultra-fast-card',
+								'fast-news-card',
 								array(
 									'loading'  => 'lazy',
 									'decoding' => 'async',
-									'class'    => 'uf-story-img',
+									'class'    => 'fn-story-img',
 								)
 							);
 							?>
 						</a>
 					<?php endif; ?>
-					<div class="uf-story-body">
-						<?php if ( ! empty( $ultra_fast_story_cats ) && ! is_wp_error( $ultra_fast_story_cats ) ) : ?>
-							<span class="uf-cat-label"><?php echo esc_html( $ultra_fast_story_cats[0]->name ); ?></span>
+					<div class="fn-story-body">
+						<?php if ( ! empty( $fast_news_story_cats ) && ! is_wp_error( $fast_news_story_cats ) ) : ?>
+							<span class="fn-cat-label"><?php echo esc_html( $fast_news_story_cats[0]->name ); ?></span>
 						<?php endif; ?>
-						<h3 class="uf-story-title">
-							<a href="<?php the_permalink(); ?>"><?php echo esc_html( ultra_fast_get_post_title() ); ?></a>
+						<h3 class="fn-story-title">
+							<a href="<?php the_permalink(); ?>"><?php echo wp_kses_post( fast_news_get_post_title() ); ?></a>
 						</h3>
-						<a class="uf-card-date-link" href="<?php the_permalink(); ?>">
+						<a class="fn-card-date-link" href="<?php the_permalink(); ?>">
 							<time datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>">
 								<?php echo esc_html( get_the_date( '' ) ); ?>
 							</time>

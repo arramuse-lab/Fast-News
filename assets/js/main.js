@@ -1,27 +1,60 @@
 /**
- * Ultra Fast accessible front-end interactions (deferred zero-jQuery vanilla JS).
+ * Fast News accessible front-end interactions (deferred zero-jQuery vanilla JS).
  *
- * Implements mutual-exclusion toggles, programmatic focus entry, Escape focus
- * restore, mobile navigation keyboard focus trap, and click-outside dismissal.
+ * Implements Twenty Twenty–compliant keyboard focus traps for both the mobile
+ * navigation drawer and search popover, Escape focus restore, focusin outside
+ * auto-close, desktop submenu .is-focused support, resize handling, and an
+ * accessible Featured Articles slideshow with inert off-screen slides.
  */
 (function () {
 	'use strict';
 
-	var searchToggle = document.getElementById('uf-search-toggle');
-	var searchPopover = document.getElementById('uf-search-popover');
-	var menuToggle = document.getElementById('uf-menu-toggle');
-	var primaryNav = document.getElementById('uf-primary-nav');
+	var header = document.getElementById('fn-header');
+	var searchToggle = document.getElementById('fn-search-toggle');
+	var searchPopover = document.getElementById('fn-search-popover');
+	var menuToggle = document.getElementById('fn-menu-toggle');
+	var primaryNav = document.getElementById('fn-primary-nav');
+	var focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+	function isVisible(el) {
+		return !!(el && (el.offsetWidth || el.offsetHeight || el.getClientRects().length));
+	}
 
 	function getFocusable(container) {
 		if (!container) {
 			return [];
 		}
-		var nodes = container.querySelectorAll(
-			'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
-		);
-		return Array.prototype.slice.call(nodes).filter(function (el) {
-			return el.offsetParent !== null;
-		});
+		return Array.prototype.slice.call(container.querySelectorAll(focusableSelector)).filter(isVisible);
+	}
+
+	function trapCycle(event, closeBtn, container) {
+		var items = getFocusable(container);
+		if (!items.length) {
+			event.preventDefault();
+			closeBtn.focus();
+			return;
+		}
+		var firstItem = items[0];
+		var lastItem = items[items.length - 1];
+		var active = document.activeElement;
+
+		if (event.shiftKey) {
+			if (active === firstItem) {
+				event.preventDefault();
+				closeBtn.focus();
+			} else if (active === closeBtn || !container.contains(active)) {
+				event.preventDefault();
+				lastItem.focus();
+			}
+		} else {
+			if (active === lastItem) {
+				event.preventDefault();
+				closeBtn.focus();
+			} else if (active === closeBtn || !container.contains(active)) {
+				event.preventDefault();
+				firstItem.focus();
+			}
+		}
 	}
 
 	function isSearchOpen() {
@@ -98,53 +131,74 @@
 				openNav();
 			}
 		});
+
+		// Desktop keyboard submenu support (.is-focused on ancestor <li>).
+		primaryNav.addEventListener('focusin', function (event) {
+			var item = event.target.closest ? event.target.closest('li') : null;
+			while (item && primaryNav.contains(item)) {
+				item.classList.add('is-focused');
+				item = item.parentElement && item.parentElement.closest ? item.parentElement.closest('li') : null;
+			}
+		});
+
+		primaryNav.addEventListener('focusout', function (event) {
+			var next = event.relatedTarget;
+			Array.prototype.forEach.call(primaryNav.querySelectorAll('li.is-focused'), function (li) {
+				if (!next || !li.contains(next)) {
+					li.classList.remove('is-focused');
+				}
+			});
+		});
 	}
 
 	document.addEventListener('keydown', function (event) {
-		if (event.key === 'Escape') {
-			if (isSearchOpen()) {
-				event.preventDefault();
-				closeSearch(true);
+		if (event.key === 'Tab' || event.keyCode === 9) {
+			if (isNavOpen() && menuToggle && primaryNav && isVisible(menuToggle)) {
+				trapCycle(event, menuToggle, primaryNav);
 				return;
 			}
-			if (isNavOpen()) {
-				event.preventDefault();
-				closeNav(true);
+			if (isSearchOpen() && searchToggle && searchPopover && isVisible(searchToggle)) {
+				trapCycle(event, searchToggle, searchPopover);
 				return;
 			}
 		}
 
-		if (event.key === 'Tab' && isNavOpen() && menuToggle && primaryNav) {
-			var navItems = getFocusable(primaryNav);
-			if (navItems.length === 0) {
-				return;
-			}
-			var firstItem = navItems[0];
-			var lastItem = navItems[navItems.length - 1];
-			var active = document.activeElement;
+		if (event.key !== 'Escape') {
+			return;
+		}
+		if (isSearchOpen()) {
+			event.preventDefault();
+			closeSearch(true);
+			return;
+		}
+		if (isNavOpen()) {
+			event.preventDefault();
+			closeNav(true);
+		}
+	});
 
-			if (!event.shiftKey) {
-				if (active === lastItem) {
-					event.preventDefault();
-					menuToggle.focus();
-				} else if (active === menuToggle) {
-					event.preventDefault();
-					firstItem.focus();
-				}
-			} else {
-				if (active === firstItem) {
-					event.preventDefault();
-					menuToggle.focus();
-				} else if (active === menuToggle) {
-					event.preventDefault();
-					lastItem.focus();
-				}
+	// Auto-close drawers when focus leaves via non-Tab navigation.
+	document.addEventListener('focusin', function (event) {
+		var target = event.target;
+		if (isNavOpen() && menuToggle && primaryNav && isVisible(menuToggle)) {
+			if (target !== menuToggle && !menuToggle.contains(target) && !primaryNav.contains(target)) {
+				closeNav(false);
+			}
+		}
+		if (isSearchOpen() && searchToggle && searchPopover && isVisible(searchToggle)) {
+			if (target !== searchToggle && !searchToggle.contains(target) && !searchPopover.contains(target)) {
+				closeSearch(false);
 			}
 		}
 	});
 
 	document.addEventListener('click', function (event) {
 		var target = event.target;
+		if (header && !header.contains(target)) {
+			closeSearch(false);
+			closeNav(false);
+			return;
+		}
 		if (isSearchOpen() && !searchPopover.contains(target) && !searchToggle.contains(target)) {
 			closeSearch(false);
 		}
@@ -154,22 +208,49 @@
 	});
 
 	window.addEventListener('resize', function () {
-		if (window.innerWidth > 820 && isNavOpen()) {
+		if (menuToggle && !isVisible(menuToggle) && isNavOpen()) {
 			closeNav(false);
+		}
+		if (searchToggle && !isVisible(searchToggle) && isSearchOpen()) {
+			closeSearch(false);
 		}
 	});
 
-	/* Featured Articles Slideshow (Autoplay, Hover/Focus Pause, Keyboard & Swipe) */
-	var sliders = document.querySelectorAll('[data-uf-slider]');
+	/* Featured Articles Slideshow (Autoplay, Hover/Focus Pause, Inert Off-Screen Slides, Keyboard & Swipe) */
+	var sliders = document.querySelectorAll('[data-fn-slider]');
 	var prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+	function setSlideInert(slide, isInactive) {
+		slide.setAttribute('aria-hidden', isInactive ? 'true' : 'false');
+		if ('inert' in slide) {
+			slide.inert = isInactive;
+		}
+		var links = slide.querySelectorAll('a[href], button, input, select, textarea');
+		Array.prototype.forEach.call(links, function (el) {
+			if (isInactive) {
+				if (!el.hasAttribute('data-fn-orig-tabindex')) {
+					el.setAttribute('data-fn-orig-tabindex', el.hasAttribute('tabindex') ? el.getAttribute('tabindex') : '');
+				}
+				el.setAttribute('tabindex', '-1');
+			} else if (el.hasAttribute('data-fn-orig-tabindex')) {
+				var orig = el.getAttribute('data-fn-orig-tabindex');
+				if (orig === '') {
+					el.removeAttribute('tabindex');
+				} else {
+					el.setAttribute('tabindex', orig);
+				}
+				el.removeAttribute('data-fn-orig-tabindex');
+			}
+		});
+	}
+
 	Array.prototype.forEach.call(sliders, function (slider) {
-		var track = slider.querySelector('[data-uf-track]');
-		var slides = slider.querySelectorAll('[data-uf-slide]');
-		var dots = slider.querySelectorAll('[data-uf-dot]');
-		var prevBtn = slider.querySelector('[data-uf-prev]');
-		var nextBtn = slider.querySelector('[data-uf-next]');
-		var progressBar = slider.querySelector('[data-uf-progress]');
+		var track = slider.querySelector('[data-fn-track]');
+		var slides = slider.querySelectorAll('[data-fn-slide]');
+		var dots = slider.querySelectorAll('[data-fn-dot]');
+		var prevBtn = slider.querySelector('[data-fn-prev]');
+		var nextBtn = slider.querySelector('[data-fn-next]');
+		var progressBar = slider.querySelector('[data-fn-progress]');
 
 		if (!track || slides.length < 2) {
 			return;
@@ -206,7 +287,7 @@
 			});
 
 			Array.prototype.forEach.call(slides, function (slide, i) {
-				slide.setAttribute('aria-hidden', i === index ? 'false' : 'true');
+				setSlideInert(slide, i !== index);
 			});
 
 			restartProgress();
@@ -250,7 +331,7 @@
 
 		Array.prototype.forEach.call(dots, function (dot) {
 			dot.addEventListener('click', function () {
-				var targetIdx = parseInt(dot.getAttribute('data-uf-dot'), 10);
+				var targetIdx = parseInt(dot.getAttribute('data-fn-dot'), 10);
 				if (!isNaN(targetIdx)) {
 					goTo(targetIdx);
 					startAutoplay();
