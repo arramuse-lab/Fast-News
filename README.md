@@ -1,4 +1,4 @@
-# Fast News — Classic Editorial WordPress Theme
+# Fast News - Classic Editorial WordPress Theme
 
 [![WordPress](https://img.shields.io/badge/WordPress-6.4%20--%207.1-1d3557?style=flat-square)](https://wordpress.org/)
 [![PHP](https://img.shields.io/badge/PHP-7.4%2B-66625b?style=flat-square)](https://www.php.net/)
@@ -70,7 +70,7 @@
 
 ## License & Credits
 
-- **Fast News WordPress Theme:** Copyright 2026 [Komara](https://www.digitaluna.co.id/) — licensed under [GNU General Public License v2 or later](LICENSE).
+- **Fast News WordPress Theme:** Copyright 2026 [Komara](https://www.digitaluna.co.id/) - licensed under [GNU General Public License v2 or later](LICENSE).
 - **Bundled Fonts:**
-  - **Newsreader** (`assets/fonts/newsreader-variable-latin.woff2`, `assets/fonts/newsreader-OFL.txt`) — Copyright 2020 The Newsreader Project Authors, SIL Open Font License 1.1.
-  - **IBM Plex Sans & IBM Plex Mono** (`assets/fonts/ibm-plex-*.woff2`, `assets/fonts/ibm-plex-*-OFL.txt`) — Copyright 2017 IBM Corp., SIL Open Font License 1.1.
+  - **Newsreader** (`assets/fonts/newsreader-variable-latin.woff2`, `assets/fonts/newsreader-OFL.txt`) - Copyright 2020 The Newsreader Project Authors, SIL Open Font License 1.1.
+  - **IBM Plex Sans & IBM Plex Mono** (`assets/fonts/ibm-plex-*.woff2`, `assets/fonts/ibm-plex-*-OFL.txt`) - Copyright 2017 IBM Corp., SIL Open Font License 1.1.

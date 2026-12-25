@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Fast News — Warm Newsprint Editorial Theme Stylesheet
+   Fast News - Warm Newsprint Editorial Theme Stylesheet
    Driven by dynamic :root CSS custom properties emitted from inc/customizer.php
    ========================================================================== */
 
@@ -2236,7 +2236,7 @@ body.fn-glass-mode .fn-footer {
 }
 
 /* ==========================================================================
-   Responsive Breakpoints (Clean down to 320px — Zero Horizontal Scroll)
+   Responsive Breakpoints (Clean down to 320px - Zero Horizontal Scroll)
    ========================================================================== */
 
 @media (max-width: 960px) {
